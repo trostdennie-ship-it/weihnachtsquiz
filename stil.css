@@ -1,0 +1,54 @@
+@font-face{font-family:Hanken;font-weight:500;src:url(fonts/hanken-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:700;src:url(fonts/hanken-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:800;src:url(fonts/hanken-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--nacht:#0a0e1e;--tafel:#0c0f21;--tafel2:#1b2342;--linie:#3a4467;--text:#f6f1e4;--leise:#bcc5de;--gold:#f2c65a;--goldhell:#ffe2a0;--goldtief:#a9792c;--tinte:#1c1303;--warn:#ffd0c2;--raus:cubic-bezier(.16,1,.3,1);--druck:.1s;--auf:.35s}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--text);font:500 19px/1.45 Hanken,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,30,.3),rgba(10,14,30,.9) 55%,#0a0e1e),url(bild/wald.jpg) 50% 0/auto 100% var(--nacht)}
+body.dunkel::before{background:linear-gradient(rgba(10,14,30,.78),rgba(10,14,30,.95) 55%,#0a0e1e),url(bild/wald.jpg) 50% 0/auto 100% var(--nacht)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus{outline:none}:focus-visible{outline:3px solid var(--goldhell);outline-offset:3px}
+[hidden]{display:none!important}
+.zahl{font-variant-numeric:tabular-nums}
+main{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+section{flex:1;display:flex;flex-direction:column;animation:kommt var(--auf) var(--raus)}
+@keyframes kommt{from{opacity:0;transform:translateY(10px)}}
+h1,p,ul{margin:0}ul{padding:0;list-style:none}
+h1{font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1+p{margin-top:12px;color:var(--leise);text-wrap:pretty}
+.klein{margin-top:14px;font-size:16px;color:var(--leise)}.gold{color:var(--gold);font-weight:700}
+.unten{margin-top:auto}
+header{display:flex;align-items:center;gap:12px;min-height:48px;margin-bottom:16px}
+header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#konto{margin-left:auto;font-weight:700;white-space:nowrap}
+#ton{min-height:44px;padding:0 14px;border:2px solid var(--linie);border-radius:10px;background:var(--tafel);font-size:16px;font-weight:700;color:var(--leise);white-space:nowrap}#ton[aria-pressed=true]{color:var(--goldhell);border-color:var(--goldtief)}
+#netz{margin-bottom:14px;padding:10px 14px;border-radius:10px;background:#4a1d17;color:var(--warn);font-size:16px}
+.haupt,.neben{width:100%;min-height:64px;border-radius:12px;font-weight:800;transition:transform var(--druck) ease-out,opacity .2s}
+.haupt{margin-top:22px;border:0;background:var(--gold);color:var(--tinte);font-size:22px}
+.neben{min-height:54px;margin-top:12px;border:2px solid var(--goldtief);background:var(--tafel);color:var(--goldhell);font-size:18px;font-weight:700}
+button:active{transform:scale(.96)}button[disabled]{opacity:.5;cursor:default;transform:none}
+.feld{width:100%;height:68px;padding:0 16px;border:3px solid var(--goldtief);border-radius:12px;background:#f8f2e2;color:var(--tinte);font-size:25px;font-weight:700;caret-color:var(--goldtief)}
+.feld::placeholder{color:#77684a;font-weight:500}
+.feld.mit{display:flex;align-items:center;padding:0}.feld.mit input{flex:1;height:100%;padding:0 16px;border:0;background:none}.feld.mit:focus-within{outline:3px solid var(--goldhell);outline-offset:2px}.feld.mit input:focus-visible{outline:none}
+#einheit{padding-right:16px;font-size:18px;color:#5b4a26}#einheit:empty{display:none}
+#namensform{margin-top:22px}.fehler{min-height:26px;margin-top:8px;font-size:17px;color:var(--warn)}#namensform .haupt,#antwortform .haupt{margin-top:6px}
+#qr{align-self:center;width:min(230px,60vw);margin-top:20px;padding:14px;border-radius:14px;background:#fff}#qr svg{display:block;width:100%;height:auto}
+.liste{margin-top:22px;border-top:2px solid var(--linie)}
+.liste li{display:flex;align-items:baseline;gap:14px;padding:11px 2px;border-bottom:2px solid var(--linie)}
+.liste .wer{flex:none;max-width:45%;font-weight:700;overflow-wrap:anywhere}.liste .was{flex:1;color:var(--leise);overflow-wrap:anywhere}.liste .plus{flex:none;margin-left:auto;font-weight:700;white-space:nowrap;text-align:right}
+.liste .plus small{display:block;font-size:14px;font-weight:500;color:var(--leise)}
+.liste .gut .wer,.liste .gut .plus{color:var(--gold)}.liste .gut .was{color:var(--text)}.liste .weg{opacity:.6}
+details{margin-top:18px}summary{min-height:44px;line-height:44px;font-weight:700;cursor:pointer}details .liste{margin-top:4px}
+.regeln li{padding:6px 0;color:var(--leise);font-size:17px}
+.fuss{position:sticky;bottom:0;margin-top:auto;padding:14px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,14,30,0),#0a0e1e 26%)}.fuss .haupt{margin-top:0}
+#zeit p{display:flex;justify-content:space-between;align-items:baseline}#nr{color:var(--gold);font-weight:700}#rest{font-size:22px}
+#zeit div{height:8px;margin-top:8px;border-radius:4px;background:var(--tafel2);overflow:hidden}#zeit i{display:block;height:100%;border-radius:4px;background:var(--gold);transform-origin:0 0}
+#zeit.knapp #rest{color:#ffc3a3}#zeit.knapp i{background:#ff9a6b}
+#fragetext{margin:22px 0;font-size:28px;font-weight:700;line-height:1.18;letter-spacing:-.01em}
+#tipp{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:var(--tafel2);color:var(--goldhell);font-weight:700;animation:kommt var(--auf) var(--raus)}
+#abgegeben{animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise)}#meine{display:block;margin:4px 0 20px;font-size:32px;line-height:1.15;color:var(--gold);overflow-wrap:anywhere}
+#lfrage{margin-top:8px;font-size:17px;color:var(--leise)}#ltext{margin-top:12px;color:var(--gold)}#linfo{margin-top:12px!important;color:var(--text)!important}
+.sieg{margin-top:auto;padding-top:30px;text-align:center}.sieg h1{font-size:clamp(44px,15vw,76px);color:var(--gold);overflow-wrap:anywhere}.sieg p{font-size:22px;font-weight:700;color:var(--text)}
+#finale .klein{margin:22px 0 auto;text-align:center}.gross li{font-size:21px}
+@media (max-height:560px){#fragetext{margin:12px 0;font-size:22px}.feld{height:56px}header{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}button:active{transform:none;opacity:.75}.haupt,.neben{transition-property:opacity}}
