@@ -150,6 +150,7 @@
   $("#modus").textContent = M.name + ": " + F.length + " Fragen"; $("#jokerzahl").textContent = M.joker > 1 ? "je zweimal" : "je einmal";
   if (!runde) return nur("start");
   var q = qrcode(0, "M"); q.addData(location.href); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $("#qr").setAttribute("role", "img"); $("#qr").setAttribute("aria-label", "QR-Code zum Mitspielen");
+  $("#whatsapp").href = "https://wa.me/?text=" + encodeURIComponent("Spiel mit beim Weihnachtsquiz! Tipp auf den Link und gib Deinen Vornamen ein, dann bist Du in unserer Runde:\n" + location.href);
   var alt = lies(fach); if (alt && (ich = R.pruefen(alt.ich, F.length))) { zettel[ich.id] = ich; uhr = alt.uhr; }
   netz = new Netz(runde, function (o) {
     var z = R.pruefen(o, F.length); if (!z || ich && z.id === ich.id) return; if (!zettel[z.id] && alle().length >= 12) return; gesehen[z.id] = Date.now();
