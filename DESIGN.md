@@ -28,6 +28,7 @@ Raster 4 px, Seitenrand 20. Karten 16 px Radius mit 2 px Linie, Hauptknopf als P
 - **Hauptknopf:** rote Pille mit heller Innenlinie und Kante. Beim Drücken geht er wie ein Buzzer nach unten. Einer je Ansicht.
 - **Zuckerstange:** Restzeit und Fortschritt. Sie wird von rechts her aufgegessen.
 - **Lichterkette:** Mitspielende. Aus heißt: Verbindung weg.
+- **Einladen:** gefüllter grüner Knopf für WhatsApp, darunter Code und Link als Alternative. Rot bleibt dem Start vorbehalten.
 - **Karten:** Moduswahl wie die Kategorie-Karten, Antworten wie die Quiz-Optionen des Guides.
 - **Joker:** drei Karten wie die Kategorie-Karten, Symbol auf Gold. Erst wählen, dann bestätigen. Halbe-halbe zeigt zwei Karten wie die Quiz-Optionen.
 - **Punkteschild:** Gold mit Stern.

@@ -53,7 +53,7 @@ header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:v
 .neben{min-height:52px;margin-top:20px;padding:8px 20px;border:2px solid var(--zweit);border-radius:26px;background:var(--karte);color:var(--zweit);font-size:17px;font-weight:700}
 .neben:active:not([disabled]),#ton:active,summary:active{transform:scale(.96)}
 .neben[disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}
-@media (hover:hover) and (pointer:fine){.modi label:hover span,.optionen button:hover,#jokerwahl button:hover:not([disabled]){border-color:var(--wahl-rand)}.paar button:hover{background:rgb(16 42 67/.08)}.paar #jokerja:hover{background:#ffb63d}.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}}
+@media (hover:hover) and (pointer:fine){.modi label:hover span,.optionen button:hover,#jokerwahl button:hover:not([disabled]){border-color:var(--wahl-rand)}.paar button:hover{background:rgb(16 42 67/.08)}.paar #jokerja:hover{background:#ffb63d}.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}#whatsapp:hover{background:color-mix(in srgb,var(--zweit) 88%,var(--papier))}}
 #ton{flex:none;width:48px;height:48px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none;transition:transform var(--druck) ease-out}#ton svg{display:block;width:26px;height:26px;margin:auto}
 #ton .an,#ton .aus{transition:none}#ton[aria-pressed=true]{--ton-aus:0;--ton-an:1}#ton[aria-pressed=false]{--ton-aus:1;--ton-an:0}.an{opacity:var(--ton-an)}.aus{opacity:var(--ton-aus)}
 header :focus-visible,.buehne :focus-visible{outline-color:currentColor}
@@ -98,7 +98,8 @@ header :focus-visible,.buehne :focus-visible{outline-color:currentColor}
 @keyframes leuchtet{from{color:#8a97a3;transform:translateY(-10px)}60%{transform:translateY(2px)}}
 .einladen{margin-top:24px;padding:20px;border:2px solid var(--rand);border-radius:24px;background:var(--karte);text-align:center}
 .einladen p{margin-top:16px;font-size:17px;font-weight:600;text-wrap:balance}.einladen .neben{margin-top:16px}
-#qr{width:min(208px,56vw);margin:0 auto;padding:12px;border-radius:var(--rund);background:#fff}#qr svg{display:block;width:100%;height:auto}#qr path{fill:var(--nacht)}
+#whatsapp{grid-column:1/-1;margin:0;border-color:var(--zweit);background:var(--zweit);color:var(--papier);text-decoration:none}
+#qr{width:min(208px,56vw);margin:20px auto 0;padding:12px;border-radius:var(--rund);background:#fff}#qr svg{display:block;width:100%;height:auto}#qr path{fill:var(--nacht)}
 details{margin-top:12px}summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;cursor:pointer;list-style:none;transition:transform var(--druck) ease-out}summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:solid currentColor;border-width:0 3px 3px 0;border-radius:2px;rotate:45deg;transition:rotate var(--klein) var(--raus)}[open]>summary::after{rotate:225deg;margin-top:4px}
 [open]>ul{animation:kommt var(--klein) var(--raus)}
@@ -153,6 +154,8 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 @media (prefers-color-scheme:dark){:root{--kappe:#4f9a78}.blatt::before{box-shadow:0 -2px 0 var(--rand)}.logo span{display:grid;place-items:center;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}.logo img{width:87%;height:87%}.kette li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%234f9a78' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}#qr path{fill:#102a43}}
 /* Schmale Handys */
 @media (max-width:359px){#fragetext{hyphens:auto;hyphenate-limit-chars:16 6 6}.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}#jokerwahl button{font-size:15px}#ergebnis{font-size:26px}header .schild{font-size:15px;padding:0 8px}}
+/* Übliche Handys: Code neben dem Text, damit beides ohne Scrollen zu sehen ist */
+@media (min-width:360px) and (max-width:699px) and (max-height:900px){.einladen{display:grid;grid-template-columns:136px 1fr;align-items:center;gap:16px;padding:16px;text-align:left}#qr{width:136px;margin:0;padding:8px}.einladen p{margin:0;line-height:1.35}.einladen div .neben{margin-top:12px;padding:8px}}
 /* Wenig Höhe, meist offene Tastatur */
 @media (max-height:600px){#fragetext{margin-top:12px;font-size:22px}.feld,.haupt{min-height:52px;height:52px}header{margin-bottom:4px}.blatt{margin-top:16px;padding-top:24px}.figur img{width:150px;margin-bottom:-40px}.logo{min-height:160px}}
 @media (min-width:700px){.blatt::before{border-radius:50% 50% 0 0/64px 64px 0 0}.blatt{padding-top:52px}}
