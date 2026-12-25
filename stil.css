@@ -50,6 +50,9 @@ details{margin-top:18px}summary{min-height:44px;line-height:44px;font-weight:700
 #zeit.knapp #rest{color:#ffc3a3}#zeit.knapp i{background:#ff9a6b}
 #fragetext{margin:22px 0;font-size:28px;font-weight:700;line-height:1.18;letter-spacing:-.01em}
 #tipp{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:var(--tafel2);color:var(--goldhell);font-weight:700;animation:kommt var(--auf) var(--raus)}
+#joker{margin-top:28px}#jokertitel{margin-bottom:8px;font-size:16px;color:var(--leise)}#jokerwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.paar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#jokerwahl button,.paar button{min-height:54px;padding:6px 4px;border:2px solid var(--goldtief);border-radius:12px;background:var(--tafel);color:var(--goldhell);font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;transition:transform var(--druck) ease-out,opacity .2s}
+#jokerwahl [aria-pressed=true]{border-color:var(--gold);background:var(--tafel2)}#jokerfrage{margin-top:12px}#jokertext{margin-bottom:10px;font-size:17px}#jokerfrage #jokerja{background:var(--gold);color:var(--tinte)}#halb{margin-bottom:14px}
 #abgegeben{animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise)}#meine{display:block;margin:4px 0 20px;font-size:32px;line-height:1.15;color:var(--gold);overflow-wrap:anywhere}
 #lfrage{margin-top:8px;font-size:17px;color:var(--leise)}#ltext{margin-top:12px;color:var(--gold)}#linfo{margin-top:12px!important;color:var(--text)!important}
 .sieg{margin-top:auto;padding-top:30px;text-align:center}.sieg h1{font-size:clamp(44px,15vw,76px);color:var(--gold);overflow-wrap:anywhere}.sieg p{font-size:22px;font-weight:700;color:var(--text)}

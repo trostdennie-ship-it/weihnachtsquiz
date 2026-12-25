@@ -41,11 +41,11 @@
   function frage(i, Z, neu) {
     var f = F[i], a = ich.a[i];
     if (neu) {
-      gemalt = ""; if (!uhr || uhr.i !== i) { uhr = { i: i, t: Date.now() }; merke(fach, { ich: ich, uhr: uhr }); }
-      $("#nr").textContent = "Frage " + (i + 1) + " von " + F.length; $("#fragetext").textContent = f.frage; $("#einheit").textContent = f.einheit || ""; $("#meldung").textContent = ""; var e = $("#antwort"); e.value = ""; e.inputMode = f.typ === "schaetzen" ? "decimal" : "text"; e.placeholder = f.jahr ? "Jahr" : f.typ === "schaetzen" ? "Deine Schätzung" : "Deine Antwort"; ton("frage");
+      gemalt = ""; gewaehlt = null; if (!uhr || uhr.i !== i) { uhr = { i: i, t: Date.now() }; merke(fach, { ich: ich, uhr: uhr }); }
+      $("#nr").textContent = "Frage " + (i + 1) + " von " + F.length + (R.mal(F, i) > 1 ? ", doppelte Punkte" : ""); $("#fragetext").textContent = f.frage; $("#einheit").textContent = f.einheit || ""; $("#meldung").textContent = ""; var e = $("#antwort"); e.value = ""; e.inputMode = f.typ === "schaetzen" ? "decimal" : "text"; e.placeholder = f.jahr ? "Jahr" : f.typ === "schaetzen" ? "Deine Schätzung" : "Deine Antwort"; ton("frage");
     }
     nur("frage"); $("#antwortform").hidden = !!a; $("#abgegeben").hidden = !a;
-    var mit = ich.j.indexOf(i) >= 0, rest = M.joker - ich.j.length; $("#tipp").hidden = !mit; $("#tipp").textContent = f.tipp; $("#joker").hidden = mit; $("#joker").disabled = !rest; $("#joker").textContent = rest ? "Joker: Hinweis zeigen (noch " + rest + ")" : "Alle Joker verbraucht";
+    jokerAnzeige(i, a);
     if (a) { $("#meine").textContent = R.antwort(f, a.t) + (f.typ === "schaetzen" && f.einheit ? " " + f.einheit : ""); var fehlt = Z.filter(function (z) { return da(z) && z.ab <= i && !z.a[i]; }).map(function (z) { return z.n; }); $("#warten").textContent = fehlt.length ? "Warten auf " + fehlt.join(", ") + "." : "Alle haben geantwortet."; }
     if (a && !Z.some(function (z) { return da(z) && z.ab <= i && !z.a[i]; }) && !schliesst) { schliesst = Date.now(); setTimeout(function () { schliesst = 0; var s = 2 * i + 1; if (!sichtbar(alle()).some(function (z) { return da(z) && z.ab <= i && !z.a[i]; })) vor(s); }, 1100); }
   }
@@ -55,13 +55,32 @@
     nur("loesung"); var f = F[i], w = R.werten(F, i, Z), a = ich.a[i], schluss = i === F.length - 1;
     if (neu) { gemalt = ""; ton(w.p[ich.id] ? "loesung" : "daneben"); $("#lnr").textContent = "Lösung zu Frage " + (i + 1); $("#lfrage").textContent = f.frage; $("#ltext").textContent = R.loesung(f); $("#linfo").textContent = f.info; $("#weiter").textContent = schluss ? "Zum Endstand" : "Nächste Frage"; }
     var bild = JSON.stringify([Z.map(function (z) { return [z.id, z.n, z.a[i], z.d, z.j]; }), r]); if (bild === gemalt) return; gemalt = bild;
-    $("#tipps").replaceChildren.apply($("#tipps"), Z.map(function (z) { var p = w.p[z.id], x = z.a[i]; return zeile(p ? "gut" : "", z.n, x ? R.antwort(f, x.t) : "keine Antwort", p ? "+" + p : "0", w.schnell === z.id ? "am schnellsten" : (z.j || []).indexOf(i) >= 0 ? "mit Joker" : ""); }));
+    $("#tipps").replaceChildren.apply($("#tipps"), Z.map(function (z) { var p = w.p[z.id], x = z.a[i]; return zeile(p ? "gut" : "", z.n, x ? R.antwort(f, x.t) : "keine Antwort", p ? "+" + p : "0", [w.schnell === z.id ? "am schnellsten" : "", z.j[i] ? "mit Joker" : ""].filter(Boolean).join(", ")); }));
     $("#doch").hidden = !(f.typ === "raten" && a && (!w.p[ich.id] || ich.d.indexOf(i) >= 0)); $("#doch").textContent = ich.d.indexOf(i) >= 0 ? "Doch nicht zählen" : "Meine Antwort zählt doch"; rangliste($("#stand"), r);
   }
   function finale(r, neu) {
     nur("finale"); if (neu) { gemalt = ""; ton("finale"); } var b = JSON.stringify(r); if (b === gemalt) return; gemalt = b;
     var o = r.filter(function (x) { return x.platz === 1; }); $("#sieger").textContent = o.map(function (x) { return x.n; }).join(" und "); $("#siegtext").textContent = (o.length > 1 ? "teilen sich den Sieg, je " : "gewinnt! ") + punkte(o[0].p); rangliste($("#endstand"), r);
   }
+
+  /* Joker: erst wählen, dann bestätigen. Ein Fehltipp kostet nichts */
+  var gewaehlt = null;
+  function jokerAnzeige(i, a) {
+    var f = F[i], j = ich.j[i], summe = 0, letzte = F.length - i;
+    document.querySelectorAll("#jokerwahl button").forEach(function (b) { var k = b.dataset.joker, n = R.uebrig(M, ich, k); summe += n; b.disabled = !n; b.setAttribute("aria-pressed", gewaehlt === k); b.textContent = R.JOKER[k].name + (M.joker > 1 ? " (" + n + ")" : ""); });
+    $("#joker").hidden = !!j || !!a; $("#jokertitel").textContent = !summe ? "Alle Joker verbraucht" : summe + 2 >= letzte ? (summe === 1 ? "Noch 1 Joker" : "Noch " + summe + " Joker") + (letzte === 1 ? ", letzte Frage!" : " für " + letzte + " Fragen") : "Joker, höchstens einer pro Frage";
+    $("#jokerfrage").hidden = !gewaehlt || !!j; if (gewaehlt) $("#jokertext").textContent = R.JOKER[gewaehlt][f.typ];
+    $("#tipp").hidden = !j; $("#tipp").textContent = j ? R.hilfe(f, j) : ""; $("#halb").hidden = !j || j.k !== "halb";
+    if (j && j.k === "halb") R.paar(f).forEach(function (t, k) { $("#halb").children[k].textContent = t; });
+  }
+  document.querySelectorAll("#jokerwahl button").forEach(function (b) { b.onclick = function () { gewaehlt = gewaehlt === b.dataset.joker ? null : b.dataset.joker; $("#meldung").textContent = ""; zeigen(); }; });
+  $("#jokernein").onclick = function () { gewaehlt = null; $("#meldung").textContent = ""; zeigen(); };
+  $("#jokerja").onclick = function () {
+    var i = (gezeigt - 1) / 2, k = gewaehlt, t = $("#antwort").value; if (!k || gezeigt % 2 === 0 || ich.a[i] || ich.j[i] || !R.uebrig(M, ich, k)) return;
+    if (k === "stups" && F[i].typ === "schaetzen" && !R.gueltig(F[i], t)) { $("#meldung").textContent = "Trag zuerst Deine Schätzung ein."; $("#antwort").focus(); return; }
+    ich.j[i] = k === "stups" && F[i].typ === "schaetzen" ? { k: k, t: t.trim().slice(0, 60) } : { k: k }; gewaehlt = null; $("#meldung").textContent = ""; sende();
+  };
+  document.querySelectorAll("#halb button").forEach(function (b) { b.onclick = function () { $("#antwort").value = b.textContent; $("#meldung").textContent = ""; }; });
 
   var tickte = -1;
   setInterval(function () {
@@ -78,11 +97,10 @@
   $("#namensform").onsubmit = function (e) {
     e.preventDefault(); var n = $("#name").value.replace(/\s+/g, " ").trim(); if (!/[^\W\d_]|[À-ɏ]/.test(n)) { $("#namensfehler").textContent = "Da fehlt noch Dein Name."; return; }
     if (alle().some(function (z) { return da(z) && z.n.toLowerCase() === n.toLowerCase(); })) { $("#namensfehler").textContent = n + " gibt es schon. Bitte einen anderen Namen wählen."; return; }
-    var s = R.schritt(alle()); ich = { id: zufall(16), n: n, v: 0, s: 0, ab: Math.floor(s / 2), a: {}, j: [], d: [] }; $("#name").blur(); ton("da"); sende();
+    var s = R.schritt(alle()); ich = { id: zufall(16), n: n, v: 0, s: 0, ab: Math.floor(s / 2), a: {}, j: {}, d: [] }; $("#name").blur(); ton("da"); sende();
   };
   $("#los").onclick = function () { vor(0); };
   $("#weiter").onclick = function () { if (gezeigt && gezeigt % 2 === 0) vor(gezeigt); };
-  $("#joker").onclick = function () { var i = (gezeigt - 1) / 2; if (ich.j.length < M.joker && ich.j.indexOf(i) < 0) { ich.j.push(i); sende(); } };
   $("#doch").onclick = function () { var i = gezeigt / 2 - 1, k = ich.d.indexOf(i); if (k < 0) ich.d.push(i); else ich.d.splice(k, 1); sende(); };
   $("#antwortform").onsubmit = function (e) {
     e.preventDefault(); var i = (gezeigt - 1) / 2, t = $("#antwort").value; if (ich.a[i]) return;
@@ -94,7 +112,7 @@
     navigator.clipboard.writeText(u).then(function () { b.textContent = "Link kopiert"; setTimeout(function () { b.textContent = "Link verschicken"; }, 1800); }, function () { b.textContent = u; });
   };
 
-  $("#modus").textContent = M.name + ": " + F.length + " Fragen"; $("#jokerzahl").textContent = M.joker;
+  $("#modus").textContent = M.name + ": " + F.length + " Fragen"; $("#jokerzahl").textContent = M.joker > 1 ? "je zweimal" : "je einmal";
   if (!runde) return nur("start");
   var q = qrcode(0, "M"); q.addData(location.href); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $("#qr").setAttribute("role", "img"); $("#qr").setAttribute("aria-label", "QR-Code zum Mitspielen");
   var alt = lies(fach); if (alt && (ich = R.pruefen(alt.ich, F.length))) { zettel[ich.id] = ich; uhr = alt.uhr; }
