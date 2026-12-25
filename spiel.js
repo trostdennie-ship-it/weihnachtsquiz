@@ -2,7 +2,8 @@
 (function () {
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var F = FRAGEN, ENDE = 2 * F.length + 1, runde = (/^#([a-z2-9]{20})$/.exec(location.hash) || [])[1], fach = "wq-" + runde, zettel = {}, gesehen = {}, ich = null, netz = null, uhr = null, gezeigt = null, gemalt = "", schliesst = 0, leitungen = 0, start = Date.now(), tonAn = true, toene = {};
+  /* Der Modus steckt im Rundenlink: #max-… oder ohne Zusatz Standard. So spielen alle in einer Runde dieselben Fragen */
+  var teile = /^#(max-)?([a-z2-9]{20})$/.exec(location.hash) || [], M = R.MODI[teile[1] ? "max" : "standard"], F = FRAGEN.slice(0, M.fragen), ENDE = 2 * F.length + 1, runde = teile[2], fach = "wq-" + runde, zettel = {}, gesehen = {}, ich = null, netz = null, uhr = null, gezeigt = null, gemalt = "", schliesst = 0, leitungen = 0, start = Date.now(), tonAn = true, toene = {};
   addEventListener("hashchange", function () { location.reload(); });
   function lies(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function merke(k, w) { try { localStorage.setItem(k, JSON.stringify(w)); } catch (e) {} }
@@ -44,7 +45,7 @@
       $("#nr").textContent = "Frage " + (i + 1) + " von " + F.length; $("#fragetext").textContent = f.frage; $("#einheit").textContent = f.einheit || ""; $("#meldung").textContent = ""; var e = $("#antwort"); e.value = ""; e.inputMode = f.typ === "schaetzen" ? "decimal" : "text"; e.placeholder = f.jahr ? "Jahr" : f.typ === "schaetzen" ? "Deine Schätzung" : "Deine Antwort"; ton("frage");
     }
     nur("frage"); $("#antwortform").hidden = !!a; $("#abgegeben").hidden = !a;
-    var mit = ich.j.indexOf(i) >= 0, rest = R.JOKER - ich.j.length; $("#tipp").hidden = !mit; $("#tipp").textContent = f.tipp; $("#joker").hidden = mit; $("#joker").disabled = !rest; $("#joker").textContent = rest ? "Joker: Hinweis zeigen (noch " + rest + ")" : "Alle Joker verbraucht";
+    var mit = ich.j.indexOf(i) >= 0, rest = M.joker - ich.j.length; $("#tipp").hidden = !mit; $("#tipp").textContent = f.tipp; $("#joker").hidden = mit; $("#joker").disabled = !rest; $("#joker").textContent = rest ? "Joker: Hinweis zeigen (noch " + rest + ")" : "Alle Joker verbraucht";
     if (a) { $("#meine").textContent = R.antwort(f, a.t) + (f.typ === "schaetzen" && f.einheit ? " " + f.einheit : ""); var fehlt = Z.filter(function (z) { return da(z) && z.ab <= i && !z.a[i]; }).map(function (z) { return z.n; }); $("#warten").textContent = fehlt.length ? "Warten auf " + fehlt.join(", ") + "." : "Alle haben geantwortet."; }
     if (a && !Z.some(function (z) { return da(z) && z.ab <= i && !z.a[i]; }) && !schliesst) { schliesst = Date.now(); setTimeout(function () { schliesst = 0; var s = 2 * i + 1; if (!sichtbar(alle()).some(function (z) { return da(z) && z.ab <= i && !z.a[i]; })) vor(s); }, 1100); }
   }
@@ -73,7 +74,7 @@
     var weg = !leitungen && Date.now() - start > 9000; $("#netz").hidden = !weg; if (weg) $("#netz").textContent = "Keine Verbindung zu den anderen Handys. Ich versuche es weiter.";
   }, 250);
 
-  $("#neu").onclick = function () { location.hash = zufall(20); };
+  $("#neu").onclick = function () { location.hash = ($("#max").checked ? "max-" : "") + zufall(20); };
   $("#namensform").onsubmit = function (e) {
     e.preventDefault(); var n = $("#name").value.replace(/\s+/g, " ").trim(); if (!/[^\W\d_]|[À-ɏ]/.test(n)) { $("#namensfehler").textContent = "Da fehlt noch Dein Name."; return; }
     if (alle().some(function (z) { return da(z) && z.n.toLowerCase() === n.toLowerCase(); })) { $("#namensfehler").textContent = n + " gibt es schon. Bitte einen anderen Namen wählen."; return; }
@@ -81,7 +82,7 @@
   };
   $("#los").onclick = function () { vor(0); };
   $("#weiter").onclick = function () { if (gezeigt && gezeigt % 2 === 0) vor(gezeigt); };
-  $("#joker").onclick = function () { var i = (gezeigt - 1) / 2; if (ich.j.length < R.JOKER && ich.j.indexOf(i) < 0) { ich.j.push(i); sende(); } };
+  $("#joker").onclick = function () { var i = (gezeigt - 1) / 2; if (ich.j.length < M.joker && ich.j.indexOf(i) < 0) { ich.j.push(i); sende(); } };
   $("#doch").onclick = function () { var i = gezeigt / 2 - 1, k = ich.d.indexOf(i); if (k < 0) ich.d.push(i); else ich.d.splice(k, 1); sende(); };
   $("#antwortform").onsubmit = function (e) {
     e.preventDefault(); var i = (gezeigt - 1) / 2, t = $("#antwort").value; if (ich.a[i]) return;
@@ -93,6 +94,7 @@
     navigator.clipboard.writeText(u).then(function () { b.textContent = "Link kopiert"; setTimeout(function () { b.textContent = "Link verschicken"; }, 1800); }, function () { b.textContent = u; });
   };
 
+  $("#modus").textContent = M.name + ": " + F.length + " Fragen"; $("#jokerzahl").textContent = M.joker;
   if (!runde) return nur("start");
   var q = qrcode(0, "M"); q.addData(location.href); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $("#qr").setAttribute("role", "img"); $("#qr").setAttribute("aria-label", "QR-Code zum Mitspielen");
   var alt = lies(fach); if (alt && (ich = R.pruefen(alt.ich, F.length))) { zettel[ich.id] = ich; uhr = alt.uhr; }
