@@ -1,58 +1,160 @@
-@font-face{font-family:Hanken;font-weight:500;src:url(fonts/hanken-500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Hanken;font-weight:700;src:url(fonts/hanken-700.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Hanken;font-weight:800;src:url(fonts/hanken-800.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--nacht:#0a0e1e;--tafel:#0c0f21;--tafel2:#1b2342;--linie:#3a4467;--text:#f6f1e4;--leise:#bcc5de;--gold:#f2c65a;--goldhell:#ffe2a0;--goldtief:#a9792c;--tinte:#1c1303;--warn:#ffd0c2;--raus:cubic-bezier(.16,1,.3,1);--druck:.1s;--auf:.35s}
+@font-face{font-family:Fredoka;font-weight:600;src:url(fonts/fredoka-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Quicksand;font-weight:500;src:url(fonts/quicksand-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Quicksand;font-weight:600;src:url(fonts/quicksand-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Quicksand;font-weight:700;src:url(fonts/quicksand-700.woff2) format("woff2");font-display:swap}
+
+/* Tokens: Herkunft und Aufgabe stehen in DESIGN.md */
+:root{color-scheme:light dark;
+  --rot:#d32f2f;--rot-tief:#9c1b1f;--rot-licht:#f0716a;--gold:#f5a623;--gold-hell:#ffd982;--gold-tief:#8a5200;--gruen:#165b33;--gruen-tief:#0c3a20;--nacht:#102a43;--creme:#fdfbf7;--eis:#81d4fa;--eis-tief:#1b6f9c;
+  --papier:var(--creme);--karte:#fff;--text:var(--nacht);--leise:#4b6075;--rand:#e3d8c8;--rand-fest:#8c7f6c;--fehler:#b3201f;--wahl:#e3f5fe;--wahl-rand:var(--eis-tief);--tipp:#fff1d2;--tipp-text:#5f3a00;--ring:var(--nacht);--zweit:var(--gruen);
+  --display:Fredoka,"Arial Rounded MT Bold",sans-serif;--rund:16px;--rand-seite:20px;--unten:calc(20px + env(safe-area-inset-bottom));
+  --druck:.1s;--klein:.2s;--auf:.35s;--raus:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:dark){:root{--papier:#0b1f33;--karte:#17375a;--text:var(--creme);--leise:#b9cbdc;--rand:#2d5078;--rand-fest:#7f9dbb;--fehler:#ffb4a8;--wahl:#1d4a70;--wahl-rand:var(--eis);--tipp:#43330f;--tipp-text:#ffe3a6;--ring:var(--eis);--zweit:#8fdcae}}
+body{--bg:var(--papier);--auf-bg:var(--text)}
+body[data-buehne=nacht]{--bg:var(--nacht);--auf-bg:var(--creme)}
+body[data-buehne=rot]{--bg:var(--rot);--auf-bg:#fff}
+body[data-buehne=gruen]{--bg:var(--gruen);--auf-bg:var(--creme)}
+body[data-buehne=gold]{--bg:var(--gold);--auf-bg:var(--nacht)}
+body[data-buehne=eis]{--bg:var(--eis);--auf-bg:var(--nacht)}
+
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--nacht);color:var(--text);font:500 19px/1.45 Hanken,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,30,.3),rgba(10,14,30,.9) 55%,#0a0e1e),url(bild/wald.jpg) 50% 0/auto 100% var(--nacht)}
-body.dunkel::before{background:linear-gradient(rgba(10,14,30,.78),rgba(10,14,30,.95) 55%,#0a0e1e),url(bild/wald.jpg) 50% 0/auto 100% var(--nacht)}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:140px}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(--text);font:500 19px/1.45 Quicksand,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color var(--auf) var(--raus)}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus{outline:none}:focus-visible{outline:3px solid var(--goldhell);outline-offset:3px}
-[hidden]{display:none!important}
-.zahl{font-variant-numeric:tabular-nums}
-main{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-section{flex:1;display:flex;flex-direction:column;animation:kommt var(--auf) var(--raus)}
-@keyframes kommt{from{opacity:0;transform:translateY(10px)}}
-h1,p,ul{margin:0}ul{padding:0;list-style:none}
-h1{font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h1+p{margin-top:12px;color:var(--leise);text-wrap:pretty}
-.klein{margin-top:14px;font-size:16px;color:var(--leise)}.gold{color:var(--gold);font-weight:700}
-.unten{margin-top:auto}
-header{display:flex;align-items:center;gap:12px;min-height:48px;margin-bottom:16px}
-header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#konto{margin-left:auto;font-weight:700;white-space:nowrap}
-#ton{min-height:44px;padding:0 14px;border:2px solid var(--linie);border-radius:10px;background:var(--tafel);font-size:16px;font-weight:700;color:var(--leise);white-space:nowrap}#ton[aria-pressed=true]{color:var(--goldhell);border-color:var(--goldtief)}
-#netz{margin-bottom:14px;padding:10px 14px;border-radius:10px;background:#4a1d17;color:var(--warn);font-size:16px}
-.haupt,.neben{width:100%;min-height:64px;border-radius:12px;font-weight:800;transition:transform var(--druck) ease-out,opacity .2s}
-.haupt{margin-top:22px;border:0;background:var(--gold);color:var(--tinte);font-size:22px}
-.neben{min-height:54px;margin-top:12px;border:2px solid var(--goldtief);background:var(--tafel);color:var(--goldhell);font-size:18px;font-weight:700}
-button:active{transform:scale(.96)}button[disabled]{opacity:.5;cursor:default;transform:none}
-.feld{width:100%;height:68px;padding:0 16px;border:3px solid var(--goldtief);border-radius:12px;background:#f8f2e2;color:var(--tinte);font-size:25px;font-weight:700;caret-color:var(--goldtief)}
-.feld::placeholder{color:#77684a;font-weight:500}
-.feld.mit{display:flex;align-items:center;padding:0}.feld.mit input{flex:1;height:100%;padding:0 16px;border:0;background:none}.feld.mit:focus-within{outline:3px solid var(--goldhell);outline-offset:2px}.feld.mit input:focus-visible{outline:none}
-#einheit{padding-right:16px;font-size:18px;color:#5b4a26}#einheit:empty{display:none}
-#namensform{margin-top:22px}.fehler{min-height:26px;margin-top:8px;font-size:17px;color:var(--warn)}#namensform .haupt,#antwortform .haupt{margin-top:6px}
-.modi{margin:22px 0 0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.modi legend{padding:0;margin-bottom:10px;font-weight:700}
+::selection{background:var(--eis);color:var(--nacht)}
+:focus{outline:none}:focus-visible{outline:3px solid var(--ring);outline-offset:3px}[tabindex="-1"]:focus-visible{outline:none}
+[hidden]{display:none!important}.ruhe main{pointer-events:none}.vorrat{position:absolute;width:0;height:0}
+h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance}h1{font-size:34px;line-height:1.1}h2{font-size:22px;line-height:1.2}
+.zahl{font-variant-numeric:tabular-nums}.mitte{text-align:center;text-wrap:balance}
+.klein{margin-top:16px;font-size:17px;color:var(--leise)}
+
+/* Gerüst: Bühne oben, Schneehügel unten */
+main{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) var(--rand-seite) var(--unten);display:flex;flex-direction:column}
+section{flex:1;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:12px;color:var(--auf-bg)}
+header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:22px}
+.buehne{color:var(--auf-bg);animation:kommt var(--auf) var(--raus)}
+.blatt{position:relative;isolation:isolate;flex:1 0 auto;display:flex;flex-direction:column;margin:24px 0 calc(-1*var(--unten));padding:36px 0 var(--unten);animation:steigt var(--auf) var(--raus)}
+.blatt::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;border-radius:50% 50% 0 0/28px 28px 0 0;background:var(--papier)}
+#start,#treff{animation:kommt var(--auf) var(--raus)}
+@keyframes kommt{from{opacity:0;transform:translateY(8px)}}
+@keyframes steigt{from{transform:translateY(28px)}}
+@keyframes waechst{from{opacity:0;transform:scale(.95)}}
+@keyframes blendet{from{opacity:0}}
+#netz{margin-bottom:12px;padding:12px 16px;border-radius:var(--rund);background:var(--karte);border:2px solid var(--rot);color:var(--text);font-size:17px;font-weight:600}
+
+/* Knöpfe */
+.haupt,.neben{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;transition:transform var(--druck) ease-out,box-shadow var(--druck) ease-out,opacity var(--klein)}
+.haupt{min-height:64px;margin-top:20px;padding:8px 24px;border:0;border-radius:32px;background:var(--rot);box-shadow:inset 0 0 0 3px var(--rot-licht),0 5px 0 var(--rot-tief),0 12px 20px -8px rgb(16 42 67/.3);color:#fff;font:600 22px/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.haupt[disabled]{opacity:.55;cursor:default}
+.haupt svg{flex:none;width:48px;height:36px;margin-left:-8px}
+.haupt:active:not([disabled]){transform:translateY(5px);box-shadow:inset 0 0 0 3px var(--rot-licht),0 0 0 var(--rot-tief),0 4px 8px -4px rgb(16 42 67/.3)}
+.neben{min-height:52px;margin-top:20px;padding:8px 20px;border:2px solid var(--zweit);border-radius:26px;background:var(--karte);color:var(--zweit);font-size:17px;font-weight:700}
+.neben:active:not([disabled]),#ton:active,summary:active{transform:scale(.96)}
+.neben[disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}
+@media (hover:hover) and (pointer:fine){.modi label:hover span,.optionen button:hover,#jokerwahl button:hover:not([disabled]){border-color:var(--wahl-rand)}.paar button:hover{background:rgb(16 42 67/.08)}.paar #jokerja:hover{background:#ffb63d}.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}}
+#ton{flex:none;width:48px;height:48px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none;transition:transform var(--druck) ease-out}#ton svg{display:block;width:26px;height:26px;margin:auto}
+#ton .an,#ton .aus{transition:none}#ton[aria-pressed=true]{--ton-aus:0;--ton-an:1}#ton[aria-pressed=false]{--ton-aus:1;--ton-an:0}.an{opacity:var(--ton-an)}.aus{opacity:var(--ton-aus)}
+header :focus-visible,.buehne :focus-visible{outline-color:currentColor}
+.schild{flex:none;display:flex;align-items:center;gap:4px;min-height:36px;padding:0 12px 0 8px;border:2px solid #d98b12;border-radius:12px;background:var(--gold-hell);color:#5f3a00;font:600 17px/1 var(--display);white-space:nowrap}.schild svg{width:20px;height:20px;color:#d98b12}
+
+/* Start */
+#start{gap:0}.logo{flex:1 1 200px;min-height:200px;max-height:440px;display:flex;align-items:center;justify-content:center}
+.logo{position:relative}.logo span{position:absolute;height:min(100%,400px,100vw - 2*var(--rand-seite));aspect-ratio:1}.logo img{width:100%;height:100%;object-fit:contain}
+#start>p.mitte:not(.klein){margin-top:12px;font-weight:600}
+.modi{margin:20px 0 0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.modi legend{padding:0;margin:0 auto 12px;font-weight:700}
 .modi label{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.modi input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.modi span{display:block;height:100%;padding:12px 16px 14px;border:3px solid var(--linie);border-radius:12px;background:var(--tafel);color:var(--leise);font-size:17px;transition:border-color .2s,background-color .2s}.modi b{display:block;font-size:24px;font-weight:800;color:var(--text)}
-.modi :checked+span{border-color:var(--gold);background:var(--tafel2);color:var(--text)}.modi :checked+span b{color:var(--gold)}.modi :focus-visible+span{outline:3px solid var(--goldhell);outline-offset:3px}
-#qr{align-self:center;width:min(230px,60vw);margin-top:20px;padding:14px;border-radius:14px;background:#fff}#qr svg{display:block;width:100%;height:auto}
-.liste{margin-top:22px;border-top:2px solid var(--linie)}
-.liste li{display:flex;align-items:baseline;gap:14px;padding:11px 2px;border-bottom:2px solid var(--linie)}
-.liste .wer{flex:none;max-width:45%;font-weight:700;overflow-wrap:anywhere}.liste .was{flex:1;color:var(--leise);overflow-wrap:anywhere}.liste .plus{flex:none;margin-left:auto;font-weight:700;white-space:nowrap;text-align:right}
-.liste .plus small{display:block;font-size:14px;font-weight:500;color:var(--leise)}
-.liste .gut .wer,.liste .gut .plus{color:var(--gold)}.liste .gut .was{color:var(--text)}.liste .weg{opacity:.6}
-details{margin-top:18px}summary{min-height:44px;line-height:44px;font-weight:700;cursor:pointer}details .liste{margin-top:4px}
-.regeln li{padding:6px 0;color:var(--leise);font-size:17px}
-.fuss{position:sticky;bottom:0;margin-top:auto;padding:14px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,14,30,0),#0a0e1e 26%)}.fuss .haupt{margin-top:0}
-#zeit p{display:flex;justify-content:space-between;align-items:baseline}#nr{color:var(--gold);font-weight:700}#rest{font-size:22px}
-#zeit div{height:8px;margin-top:8px;border-radius:4px;background:var(--tafel2);overflow:hidden}#zeit i{display:block;height:100%;border-radius:4px;background:var(--gold);transform-origin:0 0}
-#zeit.knapp #rest{color:#ffc3a3}#zeit.knapp i{background:#ff9a6b}
-#fragetext{margin:22px 0;font-size:28px;font-weight:700;line-height:1.18;letter-spacing:-.01em}
-#tipp{margin:0 0 12px;padding:14px 16px;border-radius:12px;background:var(--tafel2);color:var(--goldhell);font-weight:700;animation:kommt var(--auf) var(--raus)}
-#abgegeben{animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise)}#meine{display:block;margin:4px 0 20px;font-size:32px;line-height:1.15;color:var(--gold);overflow-wrap:anywhere}
-#lfrage{margin-top:8px;font-size:17px;color:var(--leise)}#ltext{margin-top:12px;color:var(--gold)}#linfo{margin-top:12px!important;color:var(--text)!important}
-.sieg{margin-top:auto;padding-top:30px;text-align:center}.sieg h1{font-size:clamp(44px,15vw,76px);color:var(--gold);overflow-wrap:anywhere}.sieg p{font-size:22px;font-weight:700;color:var(--text)}
-#finale .klein{margin:22px 0 auto;text-align:center}.gross li{font-size:21px}
-@media (max-height:560px){#fragetext{margin:12px 0;font-size:22px}.feld{height:56px}header{margin-bottom:8px}}
-@media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}button:active{transform:none;opacity:.75}.haupt,.neben{transition-property:opacity}}
+.modi span{position:relative;display:block;height:100%;padding:12px 16px;border:2px solid var(--rand-fest);border-radius:var(--rund);background:var(--karte);color:var(--leise);font-size:17px;font-weight:600;line-height:1.35;transition:border-color var(--klein),background-color var(--klein),transform var(--druck)}
+.modi b{display:block;font:600 22px/1.3 var(--display);color:var(--text)}
+.modi svg{position:absolute;top:12px;right:12px;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--wahl-rand);color:var(--karte);scale:.5;opacity:0;transition:scale var(--klein) var(--raus),opacity var(--klein)}
+.modi :checked+span{border-color:var(--wahl-rand);background:var(--wahl);color:var(--text)}.modi :checked+span svg{scale:1;opacity:1}
+.modi label:active span{transform:scale(.97)}.modi :focus-visible+span{outline:3px solid var(--ring);outline-offset:3px}
+
+/* Felder */
+.feld{width:100%;height:64px;padding:0 20px;border:2px solid var(--rand-fest);border-radius:var(--rund);background:var(--karte);color:var(--text);font-size:22px;font-weight:700;caret-color:var(--rot);transition:border-color var(--klein)}
+.feld::placeholder,.feld input::placeholder{color:var(--leise);opacity:1;font-weight:500}
+.feld.mit{display:flex;align-items:center;padding:0}.feld.mit input{flex:1;height:100%;padding:0 20px;border:0;border-radius:inherit;background:none}
+.feld:focus,.feld.mit:focus-within{outline:3px solid var(--wahl-rand);outline-offset:0;border-color:var(--wahl-rand)}.feld.mit input:focus-visible{outline:none}
+#einheit{padding-right:20px;font-size:17px;font-weight:600;color:var(--leise)}#einheit:empty{display:none}
+#namensform{margin-top:20px}.fehler{min-height:28px;padding-top:4px;font-size:17px;font-weight:700;line-height:24px;color:var(--fehler)}#namensform .haupt,#antwortform .haupt{margin-top:4px}
+
+/* Figur schaut über den Hügel */
+.figur{display:flex;flex-direction:column;align-items:center;text-align:center}
+.figur img{width:min(300px,68vw);margin:auto auto -72px}
+#anmelden .buehne{flex:1 1 120px;min-height:120px;display:flex;align-items:center;justify-content:center;position:relative}#anmelden .rund{position:absolute;height:min(100%,320px,100vw - 2*var(--rand-seite));width:auto;border-color:var(--creme);outline:4px solid var(--rot);outline-offset:-10px}#anmelden .blatt{flex:0 0 auto}
+.rund img{width:87%;height:auto}.rund{display:grid;place-items:center;aspect-ratio:1;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}
+#anmelden h1+p{margin-top:4px;color:var(--leise)}
+
+/* Treffpunkt und Lichterkette */
+#treff h1+p{margin-top:4px;color:var(--leise);font-weight:600}
+.kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));row-gap:16px;margin-top:16px}
+.kette li{display:flex;flex-direction:column;align-items:center;padding-top:14px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%231d5c45' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 20px no-repeat}
+.birne{flex:none;width:24px;height:36px}.kette .birne{width:36px;height:54px;margin-bottom:4px}
+.f0{color:#e23b35}.f1{color:#f5a623}.f2{color:#3fa3d8}.f3{color:#36a058}
+.kette b{max-width:100%;font-size:17px;font-weight:700;hyphens:auto;line-height:1.25;overflow-wrap:anywhere}.kette .lang{font-size:15px;letter-spacing:-.01em}.kette small{font-size:15px;font-weight:600;line-height:1.3;color:var(--leise)}
+.kette .weg .birne{color:#8a97a3}.kette .weg b{color:var(--leise)}
+.kette .neu .birne{animation:leuchtet .23s var(--raus)}.kette .neu:nth-child(2) .birne{animation-delay:.04s}.kette .neu:nth-child(3) .birne{animation-delay:.08s}.kette .neu:nth-child(n+4) .birne{animation-delay:.12s}
+@keyframes leuchtet{from{color:#8a97a3;transform:translateY(-10px)}60%{transform:translateY(2px)}}
+.einladen{margin-top:24px;padding:20px;border:2px solid var(--rand);border-radius:24px;background:var(--karte);text-align:center}
+.einladen p{margin-top:16px;font-size:17px;font-weight:600;text-wrap:balance}.einladen .neben{margin-top:16px}
+#qr{width:min(208px,56vw);margin:0 auto;padding:12px;border-radius:var(--rund);background:#fff}#qr svg{display:block;width:100%;height:auto}#qr path{fill:var(--nacht)}
+details{margin-top:12px}summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;cursor:pointer;list-style:none;transition:transform var(--druck) ease-out}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:solid currentColor;border-width:0 3px 3px 0;border-radius:2px;rotate:45deg;transition:rotate var(--klein) var(--raus)}[open]>summary::after{rotate:225deg;margin-top:4px}
+[open]>ul{animation:kommt var(--klein) var(--raus)}
+.regeln li{padding:4px 0 4px 28px;font-size:17px;background:url(bild/stern.webp) 0 8px/16px auto no-repeat}
+.fuss{position:sticky;bottom:0;margin-top:auto;padding:24px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--papier) 24px)}.fuss .haupt{margin-top:0}.hinweis{margin-top:12px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;color:var(--leise)}
+
+/* Frage */
+#zeit{position:relative}#zeit svg{display:block;width:100%;height:auto}
+#zeit path{fill:none;stroke-linecap:round}#zeit .rand{stroke:#41607e;stroke-width:22}#zeit .spur{stroke:#23425f;stroke-width:17}#zeit .stange{stroke:url(#zucker);stroke-width:17;stroke-dasharray:100 200;stroke-dashoffset:var(--weg,0);transition:stroke-dashoffset .25s linear}
+#zeit p{position:absolute;left:36%;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between}#rest{font:600 26px/1 var(--display);color:var(--eis)}#nr{font-size:17px;font-weight:600;line-height:1;white-space:nowrap}
+#zeit.knapp #rest{color:var(--gold)}
+#fragetext{margin-top:24px;font:600 26px/1.28 Quicksand,sans-serif;text-wrap:pretty;overflow-wrap:break-word}
+#tipp{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);font-weight:700;line-height:1.35;text-wrap:balance;animation:kommt var(--auf) var(--raus)}
+#tipp::before{content:"";flex:none;width:24px;height:41px;background:url(bild/fragezeichen.webp) 50%/contain no-repeat}
+#nr{position:relative}.doppelt{position:absolute;top:calc(100% + 16px);right:0;padding:4px 12px;border-radius:10px;background:var(--gold);color:var(--nacht);font:600 17px/1.2 var(--display)}#zeit.mal+#fragetext{margin-top:56px}
+/* Halbe-halbe sieht aus wie die Quiz-Optionen, die Joker wie die Kategorie-Karten im Guide */
+.optionen{display:grid;gap:8px;margin-bottom:16px}
+.optionen button,#jokerwahl button,.paar button{min-height:52px;border:2px solid var(--rand-fest);border-radius:var(--rund);background:var(--karte);color:var(--text);font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;transition:transform var(--druck) ease-out,opacity var(--klein),border-color var(--klein),background-color var(--klein)}
+.optionen button{padding:12px 20px;font-size:19px;text-align:left}:is(.optionen,#jokerwahl) [aria-pressed=true]{border-color:var(--wahl-rand);background:var(--wahl)}
+.optionen button:active,#jokerwahl button:active:not([disabled]),.paar button:active{transform:scale(.96)}
+#joker{margin-top:32px}#jokertitel{margin-bottom:8px;font-size:17px;font-weight:600;color:var(--leise)}
+#jokerwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#jokerwahl button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;padding:12px 4px 8px;overflow-wrap:normal}
+#jokerwahl svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--gold);color:var(--nacht)}#jokerwahl [disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}#jokerwahl [disabled] svg{background:var(--rand);color:var(--leise)}
+#jokerfrage{margin-top:8px;padding:16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);transform-origin:var(--von,50%) 0;animation:waechst var(--auf) var(--raus)}#jokerwahl{animation:blendet var(--klein) var(--raus)}#jokertext{text-wrap:balance;margin-bottom:12px;font-size:17px;font-weight:600;line-height:1.35}
+.paar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.paar button{padding:8px;border-color:currentColor;background:none;color:inherit}.paar #jokerja{border-color:var(--gold-tief);background:var(--gold);color:var(--nacht)}
+#abgegeben #warten{margin-top:16px}#abgegeben{text-align:center;animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise);font-weight:600}
+#meine{display:block;margin:8px 0 16px;padding:16px 20px;border:2px solid var(--wahl-rand);border-radius:var(--rund);background:var(--wahl);font:600 26px/1.2 var(--display);overflow-wrap:anywhere}
+
+/* Lösung */
+#doch{margin:0 0 24px}
+#ergebnis{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 32px/1.1 var(--display)}#platz{margin-top:4px;font-size:17px;font-weight:700}#platz:empty{display:none}
+#ergebnispunkte{flex:none;font-size:34px;line-height:1}
+#lfrage{margin-top:16px;font-size:17px;font-weight:600;line-height:1.35}#ltext{margin-top:8px;font-size:28px;overflow-wrap:break-word;hyphens:auto}#linfo{margin-top:12px;font-weight:600;line-height:1.4;text-wrap:pretty}
+.liste{display:grid;gap:8px;margin-top:12px}
+.liste li{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;border:2px solid var(--rand);border-radius:var(--rund);background:var(--karte)}
+.liste .wer{flex:1;hyphens:auto;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.liste .was{display:block;color:var(--leise);font-size:17px;font-weight:600;line-height:1.3}
+.liste .plus{flex:none;margin-left:auto;font:600 19px/1.2 var(--display);white-space:nowrap;text-align:right}.liste small{display:block;margin-top:2px;font:600 15px/1.2 Quicksand,sans-serif}
+.liste .ich .wer::before{content:"Du";display:inline-block;margin-right:8px;padding:2px 8px;border-radius:8px;background:var(--wahl-rand);color:var(--karte);font:600 15px/1.2 var(--display)}
+.liste .haken,.liste .stern{flex:none;width:24px;height:24px}
+.liste .gut{--kappe:#4f9a78;border-color:var(--gruen-tief);background:var(--gruen);color:var(--creme)}.liste .gut .was{color:inherit}.liste .gut .haken{color:#8fe3ae}
+.liste .nah{border-color:#d98b12;background:var(--tipp);color:var(--tipp-text)}.liste .nah :is(.was,small){color:inherit}.liste .nah .stern{color:#d98b12}
+.liste .platz1{border-color:#d98b12;background:var(--gold-hell);color:var(--nacht)}.liste .platz1 .stern{color:#b86f00}
+.liste li:not(.gut) small{color:var(--leise)}
+
+/* Finale */
+#finale .kette{align-self:stretch;margin:0 calc(-1*var(--rand-seite)) 16px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}#finale .kette .birne{width:28px;height:42px}
+#sieger{font-size:clamp(34px,14vw,56px);line-height:1.02;color:var(--gold-hell);overflow-wrap:anywhere}#sieger.lang{font-size:min(34px,9.4vw);line-height:1.1}#siegtext{margin-top:8px;font:600 22px/1.2 var(--display)}
+#siegkette .f0{color:#ffa39b}#finale .figur{position:relative;--birnenrand:#fff}#finale .figur img{width:min(240px,56vw);margin-top:16px}#finale .blatt h2{text-align:center}
+.konfetti{position:absolute;top:120px;left:50%;pointer-events:none}.konfetti i{position:absolute;width:10px;height:14px;margin:-7px -5px;border-radius:3px;background:currentColor}.konfetti .f0{color:#fff}.konfetti .f4{color:var(--eis);border-radius:50%;height:10px}.konfetti .f3{color:#7fd49b}
+
+/* Dunkel: Logo in der runden Variante auf Creme */
+@media (prefers-color-scheme:dark){:root{--kappe:#4f9a78}.blatt::before{box-shadow:0 -2px 0 var(--rand)}.logo span{display:grid;place-items:center;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}.logo img{width:87%;height:87%}.kette li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%234f9a78' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}#qr path{fill:#102a43}}
+/* Schmale Handys */
+@media (max-width:359px){#fragetext{hyphens:auto;hyphenate-limit-chars:16 6 6}.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}#jokerwahl button{font-size:15px}#ergebnis{font-size:26px}header .schild{font-size:15px;padding:0 8px}}
+/* Wenig Höhe, meist offene Tastatur */
+@media (max-height:600px){#fragetext{margin-top:12px;font-size:22px}.feld,.haupt{min-height:52px;height:52px}header{margin-bottom:4px}.blatt{margin-top:16px;padding-top:24px}.figur img{width:150px;margin-bottom:-40px}.logo{min-height:160px}}
+@media (min-width:700px){.blatt::before{border-radius:50% 50% 0 0/64px 64px 0 0}.blatt{padding-top:52px}}
+@media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}@keyframes steigt{from{opacity:0}}@keyframes leuchtet{from{color:#8a97a3}}@keyframes waechst{from{opacity:0}}
+  .haupt:active:not([disabled]),.neben:active:not([disabled]),.optionen button:active,.paar button:active,#jokerwahl button:active:not([disabled]),#ton:active,summary:active,.modi label:active span{transform:none;opacity:.75;transition-duration:var(--druck)}.modi svg{scale:1}summary::after{transition:none}#zeit .stange{transition:none}}

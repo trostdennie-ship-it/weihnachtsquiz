@@ -3,62 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0e1e">
+<meta name="theme-color" content="#fdfbf7">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Das Weihnachtsquiz</title>
-<meta property="og:title" content="Das Weihnachtsquiz">
+<title>Dennie Family Weihnachtsquiz</title>
+<meta property="og:title" content="Dennie Family Weihnachtsquiz">
 <meta property="og:description" content="Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f2c65a' d='M12 1l3.2 7 7.6.8-5.700 5.100 1.600 7.500L12 17.600l-6.700 3.800 1.600-7.500L1.200 8.800l7.600-.8z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?v=2">
+<meta property="og:image" content="https://trostdennie-ship-it.github.io/weihnachtsquiz/bild/teilen.jpg">
+<link rel="icon" type="image/png" href="bild/icon-64.png">
+<link rel="apple-touch-icon" href="bild/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/quicksand-500.woff2" crossorigin>
+<link rel="stylesheet" href="stil.css?v=3">
 </head>
-<body>
+<body data-buehne="hell">
+<svg class="vorrat" aria-hidden="true">
+  <symbol id="s-buzzer" viewBox="0 0 48 36"><ellipse cx="24" cy="27" rx="22" ry="8" fill="#5d6b73"/><ellipse cx="24" cy="24" rx="22" ry="8" fill="#e6eef1"/><path d="M8 14v8c0 4 7 7 16 7s16-3 16-7v-8z" fill="#9c1b1f"/><ellipse cx="24" cy="13" rx="16" ry="9" fill="#ef4a43"/><path d="M13 11c2-3 6-4.500 10-4.500" fill="none" stroke="#ffc9bd" stroke-width="2.500" stroke-linecap="round"/></symbol>
+  <symbol id="s-stern" viewBox="0 0 24 24"><path d="M12 2.600l2.800 5.900 6.400.800-4.700 4.500 1.200 6.400L12 17.100l-5.700 3.100 1.200-6.400L2.800 9.300l6.400-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+  <symbol id="s-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-ton" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path class="an" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="aus" d="M16 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="s-birne" viewBox="0 0 24 36"><path d="M7.500 2h9v8h-9z" fill="var(--kappe,#1d5c45)" stroke="rgb(0 0 0/.3)" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 9.500c5 0 8 4 8 9 0 6-4 11-8 16-4-5-8-10-8-16 0-5 3-9 8-9z" fill="currentColor" stroke="var(--birnenrand,rgb(0 0 0/.28))" stroke-width="1.500"/><path d="M8.500 14.500c-1.300 1.400-1.700 3.500-1.300 5.500" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="s-hinweis" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0c0 2.800-4 3-4 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="20" r="1.900" fill="currentColor"/></symbol>
+  <symbol id="s-halb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol>
+  <symbol id="s-stups" viewBox="0 0 24 24"><path d="M7.500 20V5m0 0L3.500 9m4-4l4 4M16.500 4v15m0 0l4-4m-4 4l-4-4" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <main>
-  <header id="leiste" hidden><b id="ich"></b><button id="ton" type="button" aria-pressed="true">Ton an</button><span id="konto" class="zahl"></span></header>
+  <header id="leiste" hidden><b id="ich"></b><button id="ton" type="button" aria-pressed="true" aria-label="Ton"><svg aria-hidden="true"><use href="#s-ton"/></svg></button><span id="konto" class="schild zahl" hidden><svg aria-hidden="true"><use href="#s-stern"/></svg><span id="punkte"></span></span></header>
   <p id="netz" role="status" hidden></p>
 
   <section id="start" hidden>
-    <div class="unten"><h1>Das Weihnachtsquiz</h1><p>Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy, das Quiz moderiert sich selbst.</p>
+    <h1 class="logo"><span><img src="bild/logo.webp" width="800" height="797" alt="Dennie Family Weihnachtsquiz"></span></h1>
+    <p class="mitte">Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy, das Quiz moderiert sich selbst.</p>
     <fieldset class="modi"><legend>Wie lang soll es werden?</legend>
-      <label><input type="radio" name="modus" id="standard" checked><span><b>Standard</b>15 Fragen<br>3 Joker</span></label>
-      <label><input type="radio" name="modus" id="max"><span><b>Max</b>35 Fragen<br>7 Joker</span></label></fieldset>
-    <button class="haupt" id="neu" type="button">Neue Runde starten</button><p class="klein">Nur eine Person startet. Die anderen kommen danach mit dem Code oder Link dazu.</p></div>
+      <label><input type="radio" name="modus" id="standard" checked><span><b>Standard</b>15 Fragen<br>3 Joker<svg aria-hidden="true"><use href="#s-haken"/></svg></span></label>
+      <label><input type="radio" name="modus" id="max"><span><b>Max</b>35 Fragen<br>6 Joker<svg aria-hidden="true"><use href="#s-haken"/></svg></span></label></fieldset>
+    <button class="haupt" id="neu" type="button"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Jetzt quizen!</button><p class="klein mitte">Nur eine Person startet. Die anderen kommen danach mit dem Code oder Link dazu.</p>
   </section>
 
   <section id="anmelden" hidden>
-    <div class="unten"><h1>Wie heißt Du?</h1><p>So sehen Dich die anderen.</p>
-    <form id="namensform"><input id="name" class="feld" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="14" placeholder="Dein Vorname" aria-label="Dein Vorname"><p id="namensfehler" class="fehler" role="alert"></p><button class="haupt" type="submit">Mitspielen</button></form></div>
+    <div class="buehne"><span class="rund"><img src="bild/logo.webp" width="800" height="797" alt="Dennie Family Weihnachtsquiz"></span></div>
+    <div class="blatt"><h1>Wie heißt Du?</h1><p>So sehen Dich die anderen.</p>
+    <form id="namensform"><input id="name" class="feld" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" maxlength="14" placeholder="Dein Vorname" aria-label="Dein Vorname" aria-describedby="namensfehler"><p id="namensfehler" class="fehler" role="alert"></p><button class="haupt" type="submit">Mitspielen</button></form></div>
   </section>
 
   <section id="treff" hidden>
-    <p id="modus" class="gold"></p><h1>Wer spielt mit?</h1><p>Die anderen scannen diesen Code mit der Kamera oder öffnen den Link.</p>
-    <div id="qr"></div><button class="neben" id="teilen" type="button">Link verschicken</button>
-    <ul id="leute" class="liste"></ul>
-    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50.</li><li>Wer am schnellsten war und punktet, bekommt das Anderthalbfache.</li><li><span id="jokerzahl"></span> Joker für jede Person. Jeder zeigt Dir einen Hinweis zur Frage.</li></ul></details>
-    <div class="fuss"><button class="haupt" id="los" type="button">Alle da, los geht’s</button></div>
+    <h1 tabindex="-1">Wer spielt mit?</h1><p id="modus"></p>
+    <ul id="leute" class="kette"></ul>
+    <div class="einladen"><div id="qr"></div><p>Die anderen scannen diesen Code mit der Kamera oder öffnen den Link.</p><button class="neben" id="teilen" type="button">Link verschicken</button></div>
+    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50. Ab drei Leuten gibt es für den zweitnächsten Tipp 25.</li><li>Wer von allen mit Punkten am schnellsten war, bekommt 10 extra.</li><li>Die letzten zwei Fragen zählen doppelt.</li><li>Drei Joker, <span id="jokerzahl"></span>: Hinweis, Halbe-halbe (zwei Antworten, eine stimmt) und Anstupser (Anfangsbuchstabe oder „höher/tiefer“). Höchstens einer pro Frage.</li></ul></details>
+    <div class="fuss"><button class="haupt" id="los" type="button"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Alle da, los geht’s</button><p class="hinweis">Startet bei allen</p></div>
   </section>
 
   <section id="frage" hidden>
-    <div id="zeit"><p><span id="nr" class="zahl"></span><b id="rest" class="zahl" role="timer"></b></p><div><i></i></div></div>
-    <h1 id="fragetext"></h1>
-    <form id="antwortform"><div class="feld mit"><input id="antwort" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="60" aria-label="Deine Antwort"><span id="einheit"></span></div>
-      <p id="meldung" class="fehler" role="alert"></p><p id="tipp" role="status" hidden></p>
-      <button class="haupt" type="submit">Antwort abgeben</button><button class="neben" id="joker" type="button"></button></form>
-    <div id="abgegeben" hidden><p>Deine Antwort</p><b id="meine"></b><p id="warten" role="status"></p></div>
+    <div class="buehne">
+      <div id="zeit"><svg viewBox="0 0 350 62" aria-hidden="true"><defs><pattern id="zucker" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="22" height="22" fill="#fff"/><rect width="11" height="22" fill="#d32f2f"/></pattern></defs><path class="rand" d="M112 49H31a17.500 17.500 0 010-35h305"/><path class="spur" d="M112 49H31a17.500 17.500 0 010-35h305"/><path class="stange" pathLength="100" d="M112 49H31a17.500 17.500 0 010-35h305"/></svg><p><b id="rest" class="zahl" role="timer"></b><span id="nr" class="zahl"></span></p></div>
+      <h1 id="fragetext" tabindex="-1"></h1>
+    </div>
+    <div class="blatt">
+    <form id="antwortform"><div class="feld mit"><input id="antwort" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="60" aria-label="Deine Antwort" aria-describedby="einheit meldung"><span id="einheit"></span></div>
+      <p id="meldung" class="fehler" role="alert"></p><p id="tipp" tabindex="-1" hidden></p><div id="halb" class="optionen" hidden><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button></div>
+      <button class="haupt" type="submit"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Antwort abgeben</button>
+      <div id="joker"><p id="jokertitel"></p><div id="jokerwahl"><button type="button" data-joker="hinweis"><svg aria-hidden="true"><use href="#s-hinweis"/></svg><span></span></button><button type="button" data-joker="halb"><svg aria-hidden="true"><use href="#s-halb"/></svg><span></span></button><button type="button" data-joker="stups"><svg aria-hidden="true"><use href="#s-stups"/></svg><span></span></button></div>
+        <div id="jokerfrage" hidden><p id="jokertext" tabindex="-1"></p><div class="paar"><button type="button" id="jokerja">Joker einsetzen</button><button type="button" id="jokernein">Doch nicht</button></div></div></div></form>
+    <div id="abgegeben" hidden><p>Deine Antwort</p><b id="meine" tabindex="-1"></b><ul id="wartekette" class="kette"></ul><p id="warten" role="status"></p></div>
+    </div>
   </section>
 
   <section id="loesung" hidden>
-    <p id="lnr" class="gold"></p><p id="lfrage"></p><h1 id="ltext"></h1><p id="linfo"></p>
-    <ul id="tipps" class="liste"></ul><button class="neben" id="doch" type="button" hidden>Meine Antwort zählt doch</button>
+    <div class="buehne"><p id="ergebnis" tabindex="-1"><b id="ergebnistext"></b><span id="ergebnispunkte" class="zahl"></span></p><p id="platz" class="zahl"></p><p id="lfrage"></p><h1 id="ltext"></h1><p id="linfo"></p></div>
+    <div class="blatt"><button class="neben" id="doch" type="button" hidden>Meine Antwort zählt doch</button><h2 id="lnr"></h2>
+    <ul id="tipps" class="liste"></ul>
     <details id="standteil"><summary>Punktestand</summary><ul id="stand" class="liste"></ul></details>
-    <div class="fuss"><button class="haupt" id="weiter" type="button"></button></div>
+    <div class="fuss"><button class="haupt" id="weiter" type="button"></button><p class="hinweis">Geht bei allen weiter</p></div></div>
   </section>
 
   <section id="finale" hidden>
-    <div class="sieg"><h1 id="sieger"></h1><p id="siegtext"></p></div><ul id="endstand" class="liste gross"></ul>
-    <p class="klein">Danke fürs Mitspielen und frohe Weihnachten!</p>
+    <div class="buehne figur"><ul id="siegkette" class="kette" aria-hidden="true"></ul><h1 id="sieger" tabindex="-1"></h1><p id="siegtext"></p><img src="bild/buzzer.webp" width="560" height="573" alt=""></div>
+    <div class="blatt"><h2>Endstand</h2><ul id="endstand" class="liste"></ul>
+    <p class="klein mitte">Danke fürs Mitspielen und frohe Weihnachten!</p><button class="neben" id="nochmal" type="button">Neue Runde</button></div>
   </section>
 </main>
-<script src="fragen.js?v=2"></script><script src="regeln.js?v=2"></script><script src="qrcode.js?v=2"></script><script src="netz.js?v=2"></script><script src="spiel.js?v=2"></script>
+<script src="fragen.js?v=3"></script><script src="regeln.js?v=3"></script><script src="qrcode.js?v=3"></script><script src="netz.js?v=3"></script><script src="spiel.js?v=3"></script>
 </body>
 </html>
