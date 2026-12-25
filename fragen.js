@@ -82,10 +82,10 @@ var FRAGEN = [
  },
  {
   "typ": "schaetzen",
-  "frage": "1950 stand in Seattle der höchste geschlagene Weihnachtsbaum der Welt. Wie hoch war er?",
+  "frage": "Wie hoch war der höchste Weihnachtsbaum, der je geschlagen und aufgestellt wurde? Er stand 1950 in Seattle.",
   "einheit": "Meter",
   "wert": 64.6,
-  "info": "Die Douglasie im Einkaufszentrum Northgate maß 64,6 Meter.",
+  "info": "Die Douglasie hält den Guinness-Rekord bis heute. Statt eines Sterns trug sie rote Warnlichter für Flugzeuge.",
   "tipp": "Zwischen 50 und 80 Metern."
  },
  {
@@ -108,16 +108,16 @@ var FRAGEN = [
  },
  {
   "typ": "raten",
-  "frage": "Dublin, 1742: Zur Uraufführung von Händels „Messias“ sollten die Damen auf etwas verzichten, damit mehr Publikum in den Saal passt. Worauf?",
-  "loesung": "Auf Reifröcke",
+  "frage": "Im mexikanischen Oaxaca schnitzen die Menschen jedes Jahr am 23. Dezember ganze Krippen aus einem Gemüse. Aus welchem?",
+  "loesung": "Aus Radieschen",
   "ok": [
-   "reifr",
-   "reifen",
-   "krinolin",
-   "unterrock"
+   "radies",
+   "rettich",
+   "radish",
+   "rabano"
   ],
-  "info": "Die Herren wurden gebeten, ihre Schwerter zu Hause zu lassen. So passten rund 700 Menschen hinein.",
-  "tipp": "Es steckt unter dem Kleid und macht es sehr breit."
+  "info": "Die „Nacht der Radieschen“ gibt es seit 1897. Manche der Riesenradieschen werden über 75 Zentimeter lang.",
+  "tipp": "Es ist außen rot, innen weiß und schmeckt ein bisschen scharf."
  },
  {
   "typ": "schaetzen",
@@ -148,16 +148,26 @@ var FRAGEN = [
  },
  {
   "typ": "raten",
-  "frage": "Wen frisst die riesige isländische Weihnachtskatze Jólakötturinn der Sage nach?",
-  "loesung": "Alle, die keine neue Kleidung bekommen haben",
+  "frage": "In katalanischen Weihnachtskrippen hockt traditionell ein Mann versteckt in der Ecke. Was macht er da?",
+  "loesung": "Er macht sein großes Geschäft",
   "ok": [
-   "kleid",
-   "socke",
-   "anzieh",
-   "pullover",
-   "klamott"
+   "kack",
+   "kaka",
+   "scheiss",
+   "notdurft",
+   "toilette",
+   "stuhlgang",
+   "sein geschaft",
+   "grosses geschaft",
+   "grosse geschaft",
+   "aufs klo",
+   "auf klo",
+   "auf dem klo",
+   "einen haufen",
+   "hose runter",
+   "hosen runter"
   ],
-  "info": "Wer zum Fest kein neues Kleidungsstück trägt, wird gefressen. Socken sind auf Island also ein Lebensretter.",
-  "tipp": "Ein weiches Geschenk unterm Baum rettet einen."
+  "info": "Der „Caganer“ düngt die Erde und soll so Glück fürs neue Jahr bringen. Es gibt ihn auch als Angela Merkel und Barack Obama.",
+  "tipp": "Seine Hose ist heruntergelassen."
  }
 ];
