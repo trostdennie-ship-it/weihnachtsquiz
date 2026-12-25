@@ -50,7 +50,6 @@ header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:v
 .neben{min-height:52px;margin-top:20px;padding:8px 20px;border:2px solid var(--zweit);border-radius:26px;background:var(--karte);color:var(--zweit);font-size:17px;font-weight:700}
 .neben:active:not([disabled]),#ton:active,summary:active{transform:scale(.96)}
 .neben[disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}
-.joker{border-color:var(--gold)}.joker:not([disabled]){color:var(--text)}.joker svg{width:22px;height:22px;color:var(--gold)}.joker[disabled] svg{display:none}
 @media (hover:hover) and (pointer:fine){.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}}
 #ton{flex:none;width:48px;height:48px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none;transition:transform var(--druck) ease-out}#ton svg{display:block;width:26px;height:26px;margin:auto}
 #ton .an,#ton .aus{transition:none}#ton[aria-pressed=true]{--ton-aus:0;--ton-an:1}#ton[aria-pressed=false]{--ton-aus:1;--ton-an:0}.an{opacity:var(--ton-an)}.aus{opacity:var(--ton-aus)}
@@ -110,6 +109,17 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 #fragetext{margin-top:24px;font:600 26px/1.28 Quicksand,sans-serif;text-wrap:pretty}
 #tipp{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);font-weight:700;line-height:1.35;animation:kommt var(--auf) var(--raus)}
 #tipp::before{content:"";flex:none;width:24px;height:41px;background:url(bild/fragezeichen.webp) 50%/contain no-repeat}
+#nr{position:relative}.doppelt{position:absolute;top:calc(100% + 16px);right:0;padding:6px 12px;border-radius:10px;background:var(--gold);color:var(--nacht);font:600 17px/1.2 var(--display)}#zeit:has(.doppelt)+#fragetext{margin-top:56px}
+/* Halbe-halbe sieht aus wie die Quiz-Optionen, die Joker wie die Kategorie-Karten im Guide */
+.optionen{display:grid;gap:8px;margin-bottom:16px}
+.optionen button,#jokerwahl button,.paar button{min-height:52px;border:2px solid var(--rand);border-radius:var(--rund);background:var(--karte);color:var(--text);font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;transition:transform var(--druck) ease-out,opacity var(--klein),border-color var(--klein),background-color var(--klein)}
+.optionen button{padding:12px 20px;font-size:19px;text-align:left}:is(.optionen,#jokerwahl) [aria-pressed=true]{border-color:var(--wahl-rand);background:var(--wahl)}
+.optionen button:active,#jokerwahl button:active:not([disabled]),.paar button:active{transform:scale(.96)}
+#joker{margin-top:32px}#jokertitel{margin-bottom:8px;font-size:17px;font-weight:600;color:var(--leise)}
+#jokerwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#jokerwahl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:8px 4px;overflow-wrap:normal}
+#jokerwahl svg{width:36px;height:36px;padding:7px;border-radius:50%;background:var(--gold);color:var(--nacht)}#jokerwahl [disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}#jokerwahl [disabled] svg{background:var(--rand);color:var(--leise)}
+#jokerfrage{margin-top:8px;padding:16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);animation:kommt var(--auf) var(--raus)}#jokertext{margin-bottom:12px;font-size:17px;font-weight:600;line-height:1.35}
+.paar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.paar button{padding:8px;border-color:currentColor;background:none;color:inherit}.paar #jokerja{border-color:var(--gold);background:var(--gold);color:var(--nacht)}
 #abgegeben #warten{margin-top:16px}#abgegeben{text-align:center;animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise);font-weight:600}
 #meine{display:block;margin:8px 0 16px;padding:16px 20px;border:2px solid var(--wahl-rand);border-radius:var(--rund);background:var(--wahl);font:600 26px/1.2 var(--display);overflow-wrap:anywhere}
 
@@ -120,9 +130,10 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 .liste{display:grid;gap:8px;margin-top:12px}
 .liste li{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;border:2px solid var(--rand);border-radius:var(--rund);background:var(--karte)}
 .liste .wer{flex:1;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.liste .was{display:block;color:var(--leise);font-size:17px;font-weight:600;line-height:1.3}
-.liste .plus{flex:none;margin-left:auto;font:600 19px/1.2 var(--display);white-space:nowrap;text-align:right}.liste small{display:block;font:600 15px/1.2 Quicksand,sans-serif}
+.liste .plus{flex:none;margin-left:auto;font:600 19px/1.2 var(--display);white-space:nowrap;text-align:right}.liste small{display:block;margin-top:2px;font:600 15px/1.2 Quicksand,sans-serif}
 .liste .haken,.liste .stern{flex:none;width:24px;height:24px}
 .liste .gut{--kappe:#4f9a78;border-color:var(--gruen-tief);background:var(--gruen);color:var(--creme)}.liste .gut .was{color:inherit}.liste .gut .haken{color:#8fe3ae}
+.liste .nah{border-color:#d98b12;background:var(--tipp);color:var(--tipp-text)}.liste .nah :is(.was,small){color:inherit}.liste .nah .stern{color:#d98b12}
 .liste .platz1{border-color:#d98b12;background:var(--gold-hell);color:var(--nacht)}.liste .platz1 .stern{color:#b86f00}
 .liste li:not(.gut) small{color:var(--leise)}
 
@@ -135,9 +146,9 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 /* Dunkel: Logo in der runden Variante auf Creme */
 @media (prefers-color-scheme:dark){:root{--kappe:#4f9a78}.logo span{display:grid;place-items:center;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}.logo img{width:87%;height:87%}.kette li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%234f9a78' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}#qr path{fill:#102a43}}
 /* Schmale Handys */
-@media (max-width:359px){.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}.liste small{white-space:normal;max-width:84px}#ergebnis{font-size:22px}}
+@media (max-width:359px){.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}#jokerwahl button{font-size:15px}#ergebnis{font-size:22px}}
 /* Wenig Höhe, meist offene Tastatur */
 @media (max-height:600px){#fragetext{margin-top:12px;font-size:22px}.feld,.haupt{min-height:52px;height:52px}header{margin-bottom:4px}.blatt{margin-top:16px;padding-top:24px}.figur img{width:150px;margin-bottom:-40px}.logo{min-height:160px}}
 @media (min-width:700px){.blatt::before{border-radius:50% 50% 0 0/64px 64px 0 0}.blatt{padding-top:52px}}
 @media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}@keyframes steigt{from{opacity:0}}@keyframes leuchtet{from{color:#8a97a3}}
-  .haupt:active:not([disabled]),.neben:active:not([disabled]),#ton:active,summary:active,.modi label:active span{transform:none;opacity:.75}.modi svg{scale:1}summary::after{transition:none}#zeit .stange{transition:none}}
+  .haupt:active:not([disabled]),button:active:not([disabled]),#ton:active,summary:active,.modi label:active span{transform:none;opacity:.75}.modi svg{scale:1}summary::after{transition:none}#zeit .stange{transition:none}}

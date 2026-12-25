@@ -23,6 +23,9 @@
   <symbol id="s-haken" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="s-ton" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/><path class="an" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="aus" d="M16 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="s-birne" viewBox="0 0 24 36"><path d="M7.500 2h9v8h-9z" fill="var(--kappe,#1d5c45)" stroke="rgb(0 0 0/.3)" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 9.500c5 0 8 4 8 9 0 6-4 11-8 16-4-5-8-10-8-16 0-5 3-9 8-9z" fill="currentColor" stroke="var(--birnenrand,rgb(0 0 0/.28))" stroke-width="1.500"/><path d="M8.500 14.500c-1.300 1.400-1.700 3.500-1.300 5.500" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="s-hinweis" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0c0 2.800-4 3-4 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="20" r="1.900" fill="currentColor"/></symbol>
+  <symbol id="s-halb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 3.500a8.500 8.500 0 010 17z" fill="currentColor"/></symbol>
+  <symbol id="s-stups" viewBox="0 0 24 24"><path d="M7.500 20V5m0 0L3.500 9m4-4l4 4M16.500 4v15m0 0l4-4m-4 4l-4-4" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <main>
   <header id="leiste" hidden><b id="ich"></b><button id="ton" type="button" aria-pressed="true" aria-label="Ton"><svg aria-hidden="true"><use href="#s-ton"/></svg></button><span id="konto" class="schild zahl" hidden><svg aria-hidden="true"><use href="#s-stern"/></svg><span id="punkte"></span></span></header>
@@ -33,7 +36,7 @@
     <p class="mitte">Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy, das Quiz moderiert sich selbst.</p>
     <fieldset class="modi"><legend>Wie lang soll es werden?</legend>
       <label><input type="radio" name="modus" id="standard" checked><span><b>Standard</b>15 Fragen<br>3 Joker<svg aria-hidden="true"><use href="#s-haken"/></svg></span></label>
-      <label><input type="radio" name="modus" id="max"><span><b>Max</b>35 Fragen<br>7 Joker<svg aria-hidden="true"><use href="#s-haken"/></svg></span></label></fieldset>
+      <label><input type="radio" name="modus" id="max"><span><b>Max</b>35 Fragen<br>6 Joker<svg aria-hidden="true"><use href="#s-haken"/></svg></span></label></fieldset>
     <button class="haupt" id="neu" type="button"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Jetzt quizen!</button><p class="klein mitte">Nur eine Person startet. Die anderen kommen danach mit dem Code oder Link dazu.</p>
   </section>
 
@@ -47,7 +50,7 @@
     <h1>Wer spielt mit?</h1><p id="modus"></p>
     <ul id="leute" class="kette"></ul>
     <div class="einladen"><div id="qr"></div><p>Die anderen scannen diesen Code mit der Kamera oder öffnen den Link.</p><button class="neben" id="teilen" type="button">Link verschicken</button></div>
-    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50.</li><li>Wer am schnellsten war und punktet, bekommt das Anderthalbfache.</li><li><span id="jokerzahl"></span> Joker für jede Person. Jeder zeigt Dir einen Hinweis zur Frage.</li></ul></details>
+    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50. Ab drei Leuten gibt es für den zweitnächsten Tipp 25.</li><li>Wer von allen mit Punkten am schnellsten war, bekommt 10 extra.</li><li>Die letzten zwei Fragen zählen doppelt.</li><li>Drei Joker, <span id="jokerzahl"></span>: Hinweis, Halbe-halbe (zwei Antworten, eine stimmt) und Anstupser (Anfangsbuchstabe oder „höher/tiefer“). Höchstens einer pro Frage.</li></ul></details>
     <div class="fuss"><button class="haupt" id="los" type="button"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Alle da, los geht’s</button></div>
   </section>
 
@@ -58,8 +61,10 @@
     </div>
     <div class="blatt">
     <form id="antwortform"><div class="feld mit"><input id="antwort" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="60" aria-label="Deine Antwort" aria-describedby="einheit meldung"><span id="einheit"></span></div>
-      <p id="meldung" class="fehler" role="alert"></p><p id="tipp" role="status" hidden></p>
-      <button class="haupt" type="submit"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Antwort abgeben</button><button class="neben joker" id="joker" type="button"><svg aria-hidden="true"><use href="#s-stern"/></svg><span id="jokertext"></span></button></form>
+      <p id="meldung" class="fehler" role="alert"></p><p id="tipp" role="status" hidden></p><div id="halb" class="optionen" hidden><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button></div>
+      <button class="haupt" type="submit"><svg aria-hidden="true"><use href="#s-buzzer"/></svg>Antwort abgeben</button>
+      <div id="joker"><p id="jokertitel"></p><div id="jokerwahl"><button type="button" data-joker="hinweis"><svg aria-hidden="true"><use href="#s-hinweis"/></svg><span></span></button><button type="button" data-joker="halb"><svg aria-hidden="true"><use href="#s-halb"/></svg><span></span></button><button type="button" data-joker="stups"><svg aria-hidden="true"><use href="#s-stups"/></svg><span></span></button></div>
+        <div id="jokerfrage" hidden><p id="jokertext" role="status"></p><div class="paar"><button type="button" id="jokerja">Joker einsetzen</button><button type="button" id="jokernein">Doch nicht</button></div></div></div></form>
     <div id="abgegeben" hidden><p>Deine Antwort</p><b id="meine"></b><ul id="wartekette" class="kette"></ul><p id="warten" role="status"></p></div>
     </div>
   </section>

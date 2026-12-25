@@ -1,14 +1,17 @@
-// Fragen, Lösungen und Joker-Hinweise. Standard spielt die ersten 15, Max alle 35 (siehe MODI in regeln.js)
+// Fragen, Lösungen und Joker. Standard spielt die ersten 15, Max alle 35 (siehe MODI in regeln.js)
+// Leichte Fragen zuerst. Joker: tipp = Hinweis, falsch = zweite Antwort bei Halbe-halbe, stups = Wort für den Anstupser (mit * ein fertiger Satz)
 var FRAGEN = [
  {
   "typ": "raten",
-  "frage": "Beim Dreh von „Drei Haselnüsse für Aschenbrödel“ stank der Kunstschnee fürchterlich. Woraus war er?",
-  "loesung": "Fischmehl",
+  "frage": "Welches Lied wurde im Dezember 1965 als erstes im Weltall gespielt?",
+  "loesung": "Jingle Bells",
   "ok": [
-   "fisch"
+   "jingle"
   ],
-  "info": "In Böhmen fehlte der Schnee. Also streute das Team Fischmehl, und der Geruch blieb allen in Erinnerung.",
-  "tipp": "Es riecht nach Hafen und landet sonst im Tierfutter."
+  "info": "Die Crew von Gemini 6 meldete erst ein unbekanntes Flugobjekt und packte dann Mundharmonika und Glöckchen aus.",
+  "tipp": "Im Text fährt ein Schlitten, den ein einziges Pferd zieht.",
+  "stups": "Jingle Bells",
+  "falsch": "Let It Snow"
  },
  {
   "typ": "schaetzen",
@@ -16,7 +19,57 @@ var FRAGEN = [
   "einheit": "Glühbirnen",
   "wert": 80,
   "info": "80 handverdrahtete Birnen in Rot, Weiß und Blau. Der Baum gehörte einem Partner von Thomas Edison.",
-  "tipp": "Zwischen 50 und 120."
+  "tipp": "Zwischen 20 und 300.",
+  "falsch": 24
+ },
+ {
+  "typ": "raten",
+  "frage": "Welchen Haushaltsgegenstand versteckt man in Norwegen nach altem Brauch an Heiligabend?",
+  "loesung": "Den Besen",
+  "ok": [
+   "besen"
+  ],
+  "info": "In dieser Nacht sollen Hexen und böse Geister unterwegs sein. Und die brauchen ein Fluggerät.",
+  "tipp": "Er steht meistens in der Abstellkammer.",
+  "stups": "Besen",
+  "falsch": "Den Kochlöffel"
+ },
+ {
+  "typ": "raten",
+  "frage": "Im mexikanischen Oaxaca schnitzen die Menschen jedes Jahr am 23. Dezember ganze Krippen aus einem Gemüse. Aus welchem?",
+  "loesung": "Aus Radieschen",
+  "ok": [
+   "radies",
+   "rettich",
+   "radish",
+   "rabano"
+  ],
+  "info": "Die „Nacht der Radieschen“ gibt es seit 1897. Manche der Riesenradieschen werden über 75 Zentimeter lang.",
+  "tipp": "Es ist außen rot, innen weiß und schmeckt ein bisschen scharf.",
+  "stups": "Radieschen",
+  "falsch": "Aus Kürbissen"
+ },
+ {
+  "typ": "schaetzen",
+  "frage": "Wie viele Wunschzettel und Briefe gingen 2025 in der Weihnachtspostfiliale Himmelpfort ein?",
+  "einheit": "Briefe",
+  "wert": 280000,
+  "info": "Rund 280.000 Briefe erreichten das Dorf in Brandenburg zur Saison 2025.",
+  "tipp": "Zwischen 100.000 und 1.000.000.",
+  "falsch": 1200000
+ },
+ {
+  "typ": "raten",
+  "frage": "Welcher Schmuck am Christbaum bringt in der Ukraine Glück, obwohl man ihn hierzulande wegputzen würde?",
+  "loesung": "Spinnennetze",
+  "ok": [
+   "spinn",
+   "netz"
+  ],
+  "info": "In der Legende verwandeln sich die Netze am kahlen Baum einer armen Familie am Weihnachtsmorgen in Silber und Gold.",
+  "tipp": "Ein Tier mit acht Beinen stellt ihn her.",
+  "stups": "Spinnennetze",
+  "falsch": "Staubflocken"
  },
  {
   "typ": "raten",
@@ -32,7 +85,41 @@ var FRAGEN = [
    "broiler"
   ],
   "info": "1974 startete die Kampagne „Kentucky for Christmas“. Viele bestellen ihr Festessen Wochen im Voraus.",
-  "tipp": "Es kommt aus einem amerikanischen Schnellrestaurant."
+  "tipp": "Es kommt aus einem amerikanischen Schnellrestaurant.",
+  "stups": "Hähnchen",
+  "falsch": "Burger von McDonald’s"
+ },
+ {
+  "typ": "schaetzen",
+  "frage": "Wie hoch war der höchste Weihnachtsbaum, der je geschlagen und aufgestellt wurde? Er stand 1950 in Seattle.",
+  "einheit": "Meter",
+  "wert": 64.6,
+  "info": "Die Douglasie hält den Guinness-Rekord bis heute. Statt eines Sterns trug sie rote Warnlichter für Flugzeuge.",
+  "tipp": "Zwischen 30 und 75 Metern.",
+  "falsch": 41.2
+ },
+ {
+  "typ": "raten",
+  "frage": "Der finnische Weihnachtsmann heißt Joulupukki. Was bedeutet das wörtlich?",
+  "loesung": "Weihnachtsbock",
+  "ok": [
+   "bock",
+   "ziege",
+   "geiss"
+  ],
+  "info": "Früher zog ein Mann als Ziegenbock verkleidet von Haus zu Haus und forderte Gaben, statt welche zu bringen.",
+  "tipp": "Es geht um ein Tier mit Hörnern.",
+  "stups": "*Weihnachts…, und dann ein Wort mit B und 4 Buchstaben.",
+  "falsch": "Weihnachtswichtel"
+ },
+ {
+  "typ": "schaetzen",
+  "frage": "Wie viele Schoko-Weihnachtsmänner und Nikoläuse wurden in Deutschland für 2026 hergestellt?",
+  "einheit": "Millionen",
+  "wert": 142,
+  "info": "Rund 142 Millionen, vier Millionen weniger als 2025. Etwa 59 Millionen gingen ins Ausland.",
+  "tipp": "Zwischen 20 und 180 Millionen.",
+  "falsch": 310
  },
  {
   "typ": "raten",
@@ -47,77 +134,9 @@ var FRAGEN = [
    "skate"
   ],
   "info": "Die „Patinatas“: Ganze Straßen werden für die Rollschuhfahrer am frühen Morgen gesperrt.",
-  "tipp": "Man trägt sie an den Füßen."
- },
- {
-  "typ": "schaetzen",
-  "frage": "Wie viele Wunschzettel und Briefe gingen 2025 in der Weihnachtspostfiliale Himmelpfort ein?",
-  "einheit": "Briefe",
-  "wert": 280000,
-  "info": "Rund 280.000 Briefe erreichten das Dorf in Brandenburg zur Saison 2025.",
-  "tipp": "Zwischen 200.000 und 400.000."
- },
- {
-  "typ": "raten",
-  "frage": "Der finnische Weihnachtsmann heißt Joulupukki. Was bedeutet das wörtlich?",
-  "loesung": "Weihnachtsbock",
-  "ok": [
-   "bock",
-   "ziege",
-   "geiss"
-  ],
-  "info": "Früher zog ein Mann als Ziegenbock verkleidet von Haus zu Haus und forderte Gaben, statt welche zu bringen.",
-  "tipp": "Es geht um ein Tier mit Hörnern."
- },
- {
-  "typ": "raten",
-  "frage": "Welcher Schmuck am Christbaum bringt in der Ukraine Glück, obwohl man ihn hierzulande wegputzen würde?",
-  "loesung": "Spinnennetze",
-  "ok": [
-   "spinn",
-   "netz"
-  ],
-  "info": "In der Legende verwandeln sich die Netze am kahlen Baum einer armen Familie am Weihnachtsmorgen in Silber und Gold.",
-  "tipp": "Ein Tier mit acht Beinen stellt ihn her."
- },
- {
-  "typ": "schaetzen",
-  "frage": "Wie hoch war der höchste Weihnachtsbaum, der je geschlagen und aufgestellt wurde? Er stand 1950 in Seattle.",
-  "einheit": "Meter",
-  "wert": 64.6,
-  "info": "Die Douglasie hält den Guinness-Rekord bis heute. Statt eines Sterns trug sie rote Warnlichter für Flugzeuge.",
-  "tipp": "Zwischen 50 und 80 Metern."
- },
- {
-  "typ": "raten",
-  "frage": "Welches Lied wurde im Dezember 1965 als erstes im Weltall gespielt?",
-  "loesung": "Jingle Bells",
-  "ok": [
-   "jingle"
-  ],
-  "info": "Die Crew von Gemini 6 meldete erst ein unbekanntes Flugobjekt und packte dann Mundharmonika und Glöckchen aus.",
-  "tipp": "Im Text fährt ein Schlitten, den ein einziges Pferd zieht."
- },
- {
-  "typ": "schaetzen",
-  "frage": "Wie viele Schoko-Weihnachtsmänner und Nikoläuse wurden in Deutschland für 2026 hergestellt?",
-  "einheit": "Millionen",
-  "wert": 142,
-  "info": "Rund 142 Millionen, vier Millionen weniger als 2025. Etwa 59 Millionen gingen ins Ausland.",
-  "tipp": "Zwischen 100 und 200 Millionen."
- },
- {
-  "typ": "raten",
-  "frage": "Im mexikanischen Oaxaca schnitzen die Menschen jedes Jahr am 23. Dezember ganze Krippen aus einem Gemüse. Aus welchem?",
-  "loesung": "Aus Radieschen",
-  "ok": [
-   "radies",
-   "rettich",
-   "radish",
-   "rabano"
-  ],
-  "info": "Die „Nacht der Radieschen“ gibt es seit 1897. Manche der Riesenradieschen werden über 75 Zentimeter lang.",
-  "tipp": "Es ist außen rot, innen weiß und schmeckt ein bisschen scharf."
+  "tipp": "Man trägt sie an den Füßen.",
+  "stups": "Rollschuhe",
+  "falsch": "Mit Eselkarren"
  },
  {
   "typ": "schaetzen",
@@ -125,17 +144,20 @@ var FRAGEN = [
   "einheit": "Jahre",
   "wert": 36,
   "info": "Erst am Neujahrstag 2021 stand Wham! ganz oben. 1984 blockierte Band Aid den Platz.",
-  "tipp": "Zwischen 30 und 45 Jahren."
+  "tipp": "Zwischen 5 und 45 Jahren.",
+  "falsch": 19
  },
  {
   "typ": "raten",
-  "frage": "Welchen Haushaltsgegenstand versteckt man in Norwegen nach altem Brauch an Heiligabend?",
-  "loesung": "Den Besen",
+  "frage": "Beim Dreh von „Drei Haselnüsse für Aschenbrödel“ stank der Kunstschnee fürchterlich. Woraus war er?",
+  "loesung": "Fischmehl",
   "ok": [
-   "besen"
+   "fisch"
   ],
-  "info": "In dieser Nacht sollen Hexen und böse Geister unterwegs sein. Und die brauchen ein Fluggerät.",
-  "tipp": "Er steht meistens in der Abstellkammer."
+  "info": "In Böhmen fehlte der Schnee. Also streute das Team Fischmehl, und der Geruch blieb allen in Erinnerung.",
+  "tipp": "Es riecht nach Hafen und landet sonst im Tierfutter.",
+  "stups": "Fischmehl",
+  "falsch": "Plastikflocken"
  },
  {
   "typ": "schaetzen",
@@ -144,7 +166,8 @@ var FRAGEN = [
   "wert": 1958,
   "jahr": true,
   "info": "Erst 1958. Die Reformation hatte das Fest verdrängt, gefeiert wurde Silvester.",
-  "tipp": "Zwischen 1940 und 1970."
+  "tipp": "Zwischen 1900 und 1980.",
+  "falsch": 1891
  },
  {
   "typ": "raten",
@@ -168,7 +191,9 @@ var FRAGEN = [
    "hosen runter"
   ],
   "info": "Der „Caganer“ düngt die Erde und soll so Glück fürs neue Jahr bringen. Es gibt ihn auch als Angela Merkel und Barack Obama.",
-  "tipp": "Seine Hose ist heruntergelassen."
+  "tipp": "Seine Hose ist heruntergelassen.",
+  "stups": "*Das derbe Wort dafür beginnt mit K und hat 6 Buchstaben.",
+  "falsch": "Er schläft seinen Rausch aus"
  },
  // Ab hier nur im Max-Modus
  {
@@ -181,7 +206,9 @@ var FRAGEN = [
    "weihnacht"
   ],
   "info": "Der Programmierer Neil Papworth, damals 22, schickte sie an seinen Kollegen Richard Jarvis.",
-  "tipp": "Es war Dezember. Zwei englische Wörter, die auf Millionen Karten stehen."
+  "tipp": "Es war Dezember. Zwei englische Wörter, die auf Millionen Karten stehen.",
+  "stups": "Merry Christmas",
+  "falsch": "Hello World"
  },
  {
   "typ": "schaetzen",
@@ -189,7 +216,8 @@ var FRAGEN = [
   "einheit": "Millionen",
   "wert": 2.4,
   "info": "2,4 Millionen Hefte gingen gratis an Kinder. Das berühmte Lied kam erst zehn Jahre später.",
-  "tipp": "Zwischen 1 und 5 Millionen."
+  "tipp": "Zwischen 1 und 10 Millionen.",
+  "falsch": 7.5
  },
  {
   "typ": "raten",
@@ -200,7 +228,9 @@ var FRAGEN = [
    "kalle anka"
   ],
   "info": "In Schweden heißt er Kalle Anka. Die Sendung läuft seit 1960, im Jahr 2020 sahen über 4,5 Millionen zu.",
-  "tipp": "Er trägt einen Matrosenanzug und keine Hose."
+  "tipp": "Er trägt einen Matrosenanzug und keine Hose.",
+  "stups": "Donald Duck",
+  "falsch": "Micky Maus"
  },
  {
   "typ": "raten",
@@ -214,7 +244,9 @@ var FRAGEN = [
    "sandale"
   ],
   "info": "Zeigt die Spitze zur Tür, steht eine Hochzeit bevor. Zeigt sie ins Zimmer, dauert es noch mindestens ein Jahr.",
-  "tipp": "Man zieht es aus, bevor man es wirft."
+  "tipp": "Man zieht es aus, bevor man es wirft.",
+  "stups": "Schuh",
+  "falsch": "Einen Tannenzapfen"
  },
  {
   "typ": "schaetzen",
@@ -222,7 +254,8 @@ var FRAGEN = [
   "einheit": "Schilling",
   "wert": 5,
   "info": "Den strengen Puritanern war das Fest ein Dorn im Auge. Erst 1681 fiel das Verbot auf Druck aus London.",
-  "tipp": "Zwischen 1 und 20."
+  "tipp": "Zwischen 1 und 20.",
+  "falsch": 12
  },
  {
   "typ": "raten",
@@ -232,7 +265,9 @@ var FRAGEN = [
    "oslo"
   ],
   "info": "Seit 1947 bedankt sich Oslo so für die britische Hilfe im Zweiten Weltkrieg. Norwegens König lebte damals im Londoner Exil.",
-  "tipp": "Es ist eine Hauptstadt in Skandinavien."
+  "tipp": "Es ist eine Hauptstadt in Skandinavien.",
+  "stups": "Oslo",
+  "falsch": "Stockholm"
  },
  {
   "typ": "schaetzen",
@@ -240,7 +275,8 @@ var FRAGEN = [
   "einheit": "Böcke",
   "wert": 30,
   "info": "Rund die Hälfte ging in Flammen auf, meist durch Brandstiftung. Schon der allererste brannte in der Silvesternacht.",
-  "tipp": "Zwischen 15 und 45."
+  "tipp": "Zwischen 20 und 55.",
+  "falsch": 44
  },
  {
   "typ": "raten",
@@ -253,7 +289,9 @@ var FRAGEN = [
    "struvel"
   ],
   "info": "Heinrich Hoffmann machte das Buch für seinen Sohn Carl. 1845 erschien es im Druck, zunächst unter falschem Namen.",
-  "tipp": "Die Titelfigur war lange nicht beim Friseur."
+  "tipp": "Die Titelfigur war lange nicht beim Friseur.",
+  "stups": "Struwwelpeter",
+  "falsch": "Max und Moritz"
  },
  {
   "typ": "raten",
@@ -265,7 +303,9 @@ var FRAGEN = [
    "gaul"
   ],
   "info": "An der Tür gibt es ein Reimduell mit den Bewohnern. Gewinnt die Mari, darf sie mit ihrem Gefolge hinein.",
-  "tipp": "Er stammt von einem Tier, auf dem man reiten kann."
+  "tipp": "Er stammt von einem Tier, auf dem man reiten kann.",
+  "stups": "Pferdeschädel",
+  "falsch": "Einen Widderschädel"
  },
  {
   "typ": "schaetzen",
@@ -273,7 +313,8 @@ var FRAGEN = [
   "einheit": "Millionen",
   "wert": 50,
   "info": "Rund 50 Millionen Mal. Damit ist es die meistverkaufte Single der Welt.",
-  "tipp": "Zwischen 20 und 100 Millionen."
+  "tipp": "Zwischen 10 und 200 Millionen.",
+  "falsch": 120
  },
  {
   "typ": "raten",
@@ -283,7 +324,9 @@ var FRAGEN = [
    "austral"
   ],
   "info": "Ein englischer Kapitän kam am 25. Dezember 1643 vorbei, daher der Name. Berühmt ist sie für Millionen roter Krabben.",
-  "tipp": "Dort leben auch Kängurus."
+  "tipp": "Dort leben auch Kängurus.",
+  "stups": "Australien",
+  "falsch": "Zu Indonesien"
  },
  {
   "typ": "schaetzen",
@@ -292,7 +335,8 @@ var FRAGEN = [
   "wert": 1839,
   "jahr": true,
   "info": "Der Theologe Johann Hinrich Wichern bastelte ihn für die Kinder im Rauhen Haus. Er hatte für jeden Tag bis Heiligabend eine Kerze.",
-  "tipp": "Zwischen 1810 und 1870."
+  "tipp": "Zwischen 1750 und 1860.",
+  "falsch": 1788
  },
  {
   "typ": "raten",
@@ -303,7 +347,9 @@ var FRAGEN = [
    "guitar"
   ],
   "info": "Joseph Mohr spielte und sang Tenor, Franz Xaver Gruber den Bass. Die Geschichte von den Mäusen in der Orgel gilt als Legende.",
-  "tipp": "Es hat Saiten und passt an jedes Lagerfeuer."
+  "tipp": "Es hat Saiten und passt an jedes Lagerfeuer.",
+  "stups": "Gitarre",
+  "falsch": "Eine Orgel"
  },
  {
   "typ": "raten",
@@ -313,7 +359,9 @@ var FRAGEN = [
    "sept"
   ],
   "info": "Sie dauert alle Monate, die auf „ber“ enden. Ab dann laufen Weihnachtslieder in den Einkaufszentren.",
-  "tipp": "Bei uns ist da gerade noch Spätsommer."
+  "tipp": "Bei uns ist da gerade noch Spätsommer.",
+  "stups": "September",
+  "falsch": "Im Oktober"
  },
  {
   "typ": "schaetzen",
@@ -321,7 +369,8 @@ var FRAGEN = [
   "einheit": "Gesellen",
   "wert": 13,
   "info": "Ab dem 12. Dezember kommt jede Nacht einer. Sie heißen zum Beispiel Türzuschläger, Wurststibitzer und Fenstergucker.",
-  "tipp": "Zwischen 5 und 20."
+  "tipp": "Zwischen 3 und 16.",
+  "falsch": 9
  },
  {
   "typ": "raten",
@@ -337,7 +386,9 @@ var FRAGEN = [
    "quasseln"
   ],
   "info": "Lauschen sollte man lieber nicht. Manche erzählen, wer sie hört, habe nicht mehr lange zu leben.",
-  "tipp": "Papageien können es ein bisschen, auch im Juli."
+  "tipp": "Papageien können es ein bisschen, auch im Juli.",
+  "stups": "Sprechen",
+  "falsch": "Fliegen"
  },
  {
   "typ": "schaetzen",
@@ -345,7 +396,8 @@ var FRAGEN = [
   "einheit": "Exemplare",
   "wert": 6000,
   "info": "Am 19. Dezember kamen die 6.000 Bücher heraus, an Heiligabend waren sie ausverkauft.",
-  "tipp": "Zwischen 2.000 und 15.000."
+  "tipp": "Zwischen 1.000 und 8.000.",
+  "falsch": 2500
  },
  {
   "typ": "raten",
@@ -355,7 +407,9 @@ var FRAGEN = [
    "bari"
   ],
   "info": "Seeleute aus Bari holten sie 1087 aus Myra in der heutigen Türkei. Ob das Rettung oder Raub war, ist bis heute umstritten.",
-  "tipp": "Eine Hafenstadt in Apulien, am Absatz des Stiefels."
+  "tipp": "Eine Hafenstadt in Apulien, am Absatz des Stiefels.",
+  "stups": "Bari",
+  "falsch": "In Neapel"
  },
  {
   "typ": "schaetzen",
@@ -363,7 +417,8 @@ var FRAGEN = [
   "einheit": "Kilogramm",
   "wert": 1800,
   "info": "Rund 1,8 Tonnen. Hofbäcker Johann Andreas Zacharias buk ihn für ein gewaltiges Fest bei Zeithain.",
-  "tipp": "Zwischen 1.000 und 4.000."
+  "tipp": "Zwischen 500 und 5.000.",
+  "falsch": 3200
  },
  {
   "typ": "raten",
@@ -375,6 +430,8 @@ var FRAGEN = [
    "gesung"
   ],
   "info": "Die Kinder der Madrider Schule San Ildefonso singen jede Zahl und jeden Gewinn. Das dauert stundenlang.",
-  "tipp": "Ein Chor macht es auch."
+  "tipp": "Ein Chor macht es auch.",
+  "stups": "Singen",
+  "falsch": "Sie trommeln sie"
  }
 ];

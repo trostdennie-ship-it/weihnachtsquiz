@@ -29,6 +29,7 @@ Raster 4 px, Seitenrand 20. Karten 16 px Radius mit 2 px Linie, Hauptknopf als P
 - **Zuckerstange:** Restzeit und Fortschritt. Sie wird von rechts her aufgegessen.
 - **Lichterkette:** Mitspielende. Aus heißt: Verbindung weg.
 - **Karten:** Moduswahl wie die Kategorie-Karten, Antworten wie die Quiz-Optionen des Guides.
+- **Joker:** drei Karten wie die Kategorie-Karten, Symbol auf Gold. Erst wählen, dann bestätigen. Halbe-halbe zeigt zwei Karten wie die Quiz-Optionen.
 - **Punkteschild:** Gold mit Stern.
 
 ## Bewegung
@@ -38,4 +39,4 @@ Druck 0,1 s, klein 0,2 s, Öffnen 0,35 s, Konfetti einmal 1,2 s. Nichts läuft e
 - Logo nie direkt auf dunklen oder roten Grund, immer auf Creme.
 - Eis und Gold nie als Textfarbe auf Creme.
 - Kein zweiter roter Knopf in derselben Ansicht.
-- Keine Attrappen: Was der Guide zeigt, das Quiz aber nicht hat (Antworten A bis D, Kategorien), bleibt weg.
+- Keine Attrappen: Was der Guide zeigt, das Quiz aber nicht hat (vier Antworten A bis D, Kategorien), bleibt weg.
