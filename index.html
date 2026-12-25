@@ -8,9 +8,9 @@
 <meta name="referrer" content="no-referrer">
 <title>Das Weihnachtsquiz</title>
 <meta property="og:title" content="Das Weihnachtsquiz">
-<meta property="og:description" content="15 Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy.">
+<meta property="og:description" content="Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f2c65a' d='M12 1l3.2 7 7.6.8-5.700 5.100 1.600 7.500L12 17.600l-6.700 3.800 1.600-7.500L1.200 8.800l7.600-.8z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <main>
@@ -18,7 +18,10 @@
   <p id="netz" role="status" hidden></p>
 
   <section id="start" hidden>
-    <div class="unten"><h1>Das Weihnachtsquiz</h1><p>15 Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy, das Quiz moderiert sich selbst.</p>
+    <div class="unten"><h1>Das Weihnachtsquiz</h1><p>Fragen, die nicht jeder kennt. Alle spielen auf dem eigenen Handy, das Quiz moderiert sich selbst.</p>
+    <fieldset class="modi"><legend>Wie lang soll es werden?</legend>
+      <label><input type="radio" name="modus" id="standard" checked><span><b>Standard</b>15 Fragen<br>3 Joker</span></label>
+      <label><input type="radio" name="modus" id="max"><span><b>Max</b>35 Fragen<br>7 Joker</span></label></fieldset>
     <button class="haupt" id="neu" type="button">Neue Runde starten</button><p class="klein">Nur eine Person startet. Die anderen kommen danach mit dem Code oder Link dazu.</p></div>
   </section>
 
@@ -28,10 +31,10 @@
   </section>
 
   <section id="treff" hidden>
-    <h1>Wer spielt mit?</h1><p>Die anderen scannen diesen Code mit der Kamera oder öffnen den Link.</p>
+    <p id="modus" class="gold"></p><h1>Wer spielt mit?</h1><p>Die anderen scannen diesen Code mit der Kamera oder öffnen den Link.</p>
     <div id="qr"></div><button class="neben" id="teilen" type="button">Link verschicken</button>
     <ul id="leute" class="liste"></ul>
-    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50.</li><li>Wer am schnellsten war und punktet, bekommt das Anderthalbfache.</li><li>Drei Joker für jede Person. Jeder zeigt Dir einen Hinweis zur Frage.</li></ul></details>
+    <details><summary>So wird gespielt</summary><ul class="regeln"><li>60 Sekunden pro Frage. Haben alle geantwortet, kommt sofort die Lösung.</li><li>Richtig oder genau geschätzt: 100 Punkte. Am nächsten dran: 50.</li><li>Wer am schnellsten war und punktet, bekommt das Anderthalbfache.</li><li><span id="jokerzahl"></span> Joker für jede Person. Jeder zeigt Dir einen Hinweis zur Frage.</li></ul></details>
     <div class="fuss"><button class="haupt" id="los" type="button">Alle da, los geht’s</button></div>
   </section>
 
@@ -56,6 +59,6 @@
     <p class="klein">Danke fürs Mitspielen und frohe Weihnachten!</p>
   </section>
 </main>
-<script src="fragen.js"></script><script src="regeln.js"></script><script src="qrcode.js"></script><script src="netz.js"></script><script src="spiel.js"></script>
+<script src="fragen.js?v=2"></script><script src="regeln.js?v=2"></script><script src="qrcode.js?v=2"></script><script src="netz.js?v=2"></script><script src="spiel.js?v=2"></script>
 </body>
 </html>

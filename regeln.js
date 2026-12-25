@@ -2,7 +2,7 @@
    Ein Zettel gehört einer Person: {id, n: Name, v: Fassung, s: Schritt, ab: erste Frage, a: {Frage: {t, ms}}, j: [Fragen mit Joker], d: [Fragen „zählt doch“]}
    Schritte: 0 Treffpunkt, 2i+1 Frage i beantworten, 2i+2 Lösung i, danach Finale. Es gilt der höchste Schritt aller Zettel. */
 var R = (function () {
-  var JOKER = 3, ZEIT = 60;
+  var ZEIT = 60, MODI = { standard: { name: "Standard", fragen: 15, joker: 3 }, max: { name: "Max", fragen: 35, joker: 7 } };
   function norm(s) { return String(s || "").toLowerCase().replace(/ß/g, "ss").normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); }
   /* 1.000 / 1 000 / 1,5 / 64.6 / 1,2 Mio. */
   function zahl(s) {
@@ -42,6 +42,6 @@ var R = (function () {
     function liste(l) { return Array.isArray(l) ? l.filter(function (q) { return q >= 0 && q < anzahl && q % 1 === 0; }) : []; }
     return { id: z.id, n: z.n.trim().slice(0, 14), v: +z.v, s: Math.floor(z.s), ab: +z.ab || 0, a: a, j: liste(z.j), d: liste(z.d) };
   }
-  return { JOKER: JOKER, ZEIT: ZEIT, zahl: zahl, schaetzwert: schaetzwert, loesung: loesung, antwort: antwort, gueltig: gueltig, richtig: richtig, werten: werten, schritt: schritt, rang: rang, pruefen: pruefen };
+  return { MODI: MODI, ZEIT: ZEIT, zahl: zahl, schaetzwert: schaetzwert, loesung: loesung, antwort: antwort, gueltig: gueltig, richtig: richtig, werten: werten, schritt: schritt, rang: rang, pruefen: pruefen };
 })();
 if (typeof module !== "undefined") module.exports = R;
