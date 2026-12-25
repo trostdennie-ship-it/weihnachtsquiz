@@ -32,7 +32,7 @@
   function kette(ziel, Z, namen, brennt, worte) {
     ziel.replaceChildren.apply(ziel, Z.map(function (z) {
       var an = brennt(z), l = el("li", an ? "" : "weg"), k = ziel.id + z.id + an + gezeigt; if (!leuchtet[k]) { leuchtet[k] = 1; l.classList.add("neu"); }
-      l.append(birne(z.id)); if (namen) l.append(el("b", "", z.n), el("small", "", worte(z, an))); return l;
+      l.append(birne(z.id)); if (namen) l.append(el("b", z.n.length > 10 ? "lang" : "", z.n), el("small", "", worte(z, an))); return l;
     }));
   }
   function zeile(cls, id, wer, was, plus, klein) { var l = el("li", cls + (id === ich.id ? " ich" : "")); var w = el("span", "wer", wer); if (was != null) w.append(el("span", "was", was)); l.append(birne(id), w); if (plus != null) { var p = el("span", "plus zahl", plus); if (klein) w.append(el("small", "", klein)); l.append(p); } if (/gut|nah/.test(cls)) l.append(bild(cls === "gut" ? "haken" : "stern")); return l; }
@@ -40,11 +40,14 @@
   function rangliste(ziel, r) { ziel.replaceChildren.apply(ziel, r.map(function (x) { return zeile((x.platz === 1 ? "gut platz1" : ""), x.id, x.platz + ". " + x.n, null, x.p.toLocaleString("de-DE")); })); }
   function sichtbar(Z) { return Z.filter(function (z) { return z === ich || da(z) || Object.keys(z.a).length; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; }); }
 
+  /* Nach jedem Wechsel 0,4 s keine Tipps annehmen: der zweite Tipp eines Doppeltipps träfe sonst den Knopf, der neu unter dem Finger liegt */
+  var ruhig = 0;
+  function ruhe() { document.body.classList.add("ruhe"); clearTimeout(ruhig); ruhig = setTimeout(function () { document.body.classList.remove("ruhe"); }, 400); }
   function fokus(s) { $(s).focus({ preventScroll: true }); } /* Vorlesen und Tastatur gehen mit, wenn sich die Ansicht ändert */
   function zeigen() {
     if (!ich) return; var Z = sichtbar(alle()), s = R.schritt(alle()), i = Math.floor((s - 1) / 2), neu = s !== gezeigt;
     if (neu && gezeigt !== null) nachreichen(gezeigt); /* angefangene Antwort geht nicht verloren, wenn die Zeit abläuft */
-    gezeigt = s; if (neu) { schliesst = 0; scrollTo(0, 0); }
+    gezeigt = s; if (neu) { ruhe(); schliesst = 0; scrollTo(0, 0); }
     setze($("#ich"), ich.n); var bis = s === 0 ? 0 : s >= ENDE ? F.length : s % 2 ? i : i + 1, r = R.rang(F, Z, bis), mein = r.filter(function (x) { return x.id === ich.id; })[0]; $("#konto").hidden = !s; setze($("#punkte"), s ? punkte(mein.p) : "");
     if (s === 0) treff(Z); else if (s >= ENDE) finale(r, neu); else if (s % 2) frage(i, Z, neu); else loesung(i, Z, r, neu);
     if (neu) fokus(s === 0 ? "#treff h1" : s >= ENDE ? "#sieger" : s % 2 ? "#fragetext" : "#ergebnis");
@@ -82,7 +85,7 @@
   }
   function finale(r, neu) {
     nur("finale"); if (neu) { gemalt = ""; ton("finale"); konfetti(); } var b = JSON.stringify(r); if (b === gemalt) return; gemalt = b;
-    var o = r.filter(function (x) { return x.platz === 1; }); $("#sieger").textContent = o.length > 2 ? o.length + " auf Platz 1" : o.map(function (x) { return x.n; }).join(" und "); $("#sieger").className = o.length > 1 || o[0].n.length > 9 ? "lang" : ""; $("#siegtext").textContent = (o.length > 1 ? "Geteilter Sieg, je " : "gewinnt! ") + punkte(o[0].p); rangliste($("#endstand"), r); kette($("#siegkette"), sichtbar(alle()), false, function () { return true; });
+    var o = r.filter(function (x) { return x.platz === 1; }); $("#sieger").textContent = o.length > 2 ? o.length + " auf Platz 1" : o.map(function (x) { return x.n; }).join(" und "); $("#sieger").className = o.length > 1 || o[0].n.length > 9 ? "lang" : ""; $("#siegtext").textContent = (o.length > 1 ? "Geteilter Sieg, je " : "gewinnt mit ") + punkte(o[0].p) + (o.length < 2 && o[0].p !== 1 ? "n" : ""); rangliste($("#endstand"), r); kette($("#siegkette"), sichtbar(alle()), false, function () { return true; });
   }
   /* Einmal Konfetti aus dem Namen heraus, danach Ruhe */
   function konfetti() {
@@ -99,17 +102,17 @@
   function jokerAnzeige(i, a) {
     var f = F[i], j = ich.j[i], summe = 0, letzte = F.length - i;
     document.querySelectorAll("#jokerwahl button").forEach(function (b) { var k = b.dataset.joker, n = R.uebrig(M, ich, k); summe += n; b.disabled = !n; b.setAttribute("aria-pressed", gewaehlt === k); setze(b.lastElementChild, R.JOKER[k].name + (M.joker > 1 ? " (" + n + ")" : "")); });
-    $("#joker").hidden = !!j || !!a; setze($("#jokertitel"), !summe ? "Alle Joker verbraucht" : summe + 2 >= letzte ? (summe === 1 ? "Noch 1 Joker" : "Noch " + summe + " Joker") + (letzte === 1 ? ", letzte Frage!" : " für " + letzte + " Fragen") : "Joker, höchstens einer pro Frage");
+    $("#joker").hidden = !!j || !!a; setze($("#jokertitel"), !summe ? "Alle Joker verbraucht" : summe + 2 >= letzte ? (summe === 1 ? "Noch 1 Joker" : "Noch " + summe + " Joker") + (letzte === 1 ? ", letzte Frage" : " für " + letzte + " Fragen") : "Joker, höchstens einer pro Frage");
     $("#jokerfrage").hidden = !gewaehlt || !!j; $("#jokerwahl").hidden = !!gewaehlt; if (gewaehlt) setze($("#jokertext"), R.JOKER[gewaehlt][f.typ]);
     $("#tipp").hidden = !j; setze($("#tipp"), j ? R.hilfe(f, j) : ""); $("#halb").hidden = !j || j.k !== "halb";
     if (j && j.k === "halb") R.paar(f).forEach(function (t, k) { var b = $("#halb").children[k]; setze(b, t); b.setAttribute("aria-pressed", $("#antwort").value === t); });
   }
-  document.querySelectorAll("#jokerwahl button").forEach(function (b) { b.onclick = function () { gewaehlt = b.dataset.joker; $("#jokerja").disabled = true; setTimeout(function () { $("#jokerja").disabled = false; }, 400); /* Doppeltipp auf die Karte soll nichts verbrauchen */ $("#meldung").textContent = ""; zeigen(); $("#jokerfrage").scrollIntoView({ block: "nearest" }); fokus("#jokertext"); }; });
-  $("#jokernein").onclick = function () { var k = gewaehlt; gewaehlt = null; $("#meldung").textContent = ""; zeigen(); fokus("[data-joker=" + k + "]"); };
+  document.querySelectorAll("#jokerwahl button").forEach(function (b) { b.onclick = function () { gewaehlt = b.dataset.joker; $("#jokerfrage").style.setProperty("--von", b.offsetLeft - b.parentNode.offsetLeft + b.offsetWidth / 2 + "px"); ruhe(); $("#meldung").textContent = ""; zeigen(); $("#jokerfrage").scrollIntoView({ block: "nearest" }); fokus("#jokertext"); }; });
+  $("#jokernein").onclick = function () { ruhe(); var k = gewaehlt; gewaehlt = null; $("#meldung").textContent = ""; zeigen(); fokus("[data-joker=" + k + "]"); };
   $("#jokerja").onclick = function () {
     var i = (gezeigt - 1) / 2, k = gewaehlt, t = $("#antwort").value; if (!k || gezeigt % 2 === 0 || ich.a[i] || ich.j[i] || !R.uebrig(M, ich, k)) return;
     if (k === "stups" && F[i].typ === "schaetzen" && !R.gueltig(F[i], t)) { $("#meldung").textContent = "Trag zuerst Deine Schätzung ein."; $("#antwort").focus(); return; }
-    ich.j[i] = k === "stups" && F[i].typ === "schaetzen" ? { k: k, t: t.trim().slice(0, 60) } : { k: k }; gewaehlt = null; $("#meldung").textContent = ""; sende(); fokus("#tipp");
+    ich.j[i] = k === "stups" && F[i].typ === "schaetzen" ? { k: k, t: t.trim().slice(0, 60) } : { k: k }; ruhe(); gewaehlt = null; $("#meldung").textContent = ""; sende(); fokus("#tipp");
   };
   document.querySelectorAll("#halb button").forEach(function (b) { b.onclick = function () { $("#antwort").value = b.textContent; $("#meldung").textContent = ""; zeigen(); }; });
 
@@ -133,7 +136,7 @@
   };
   $("#los").onclick = function () { vor(0); };
   $("#weiter").onclick = function () { if (gezeigt && gezeigt % 2 === 0) vor(gezeigt); };
-  $("#doch").onclick = function () { var i = gezeigt / 2 - 1, k = ich.d.indexOf(i); if (k < 0) ich.d.push(i); else ich.d.splice(k, 1); sende(); };
+  $("#doch").onclick = function () { ruhe(); var i = gezeigt / 2 - 1, k = ich.d.indexOf(i); if (k < 0) ich.d.push(i); else ich.d.splice(k, 1); sende(); };
   $("#antwortform").onsubmit = function (e) {
     e.preventDefault(); var i = (gezeigt - 1) / 2, t = $("#antwort").value; if (ich.a[i]) return;
     if (!R.gueltig(F[i], t)) { $("#meldung").textContent = t.trim() ? "Hier brauche ich eine Zahl." : "Da fehlt noch Deine Antwort."; $("#antwort").focus(); return; }

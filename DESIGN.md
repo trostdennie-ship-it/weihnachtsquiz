@@ -19,7 +19,7 @@ Abgeleitet: `--rand` (Linie von Listen), `--rand-fest` (Linie von allem, was man
 Farbe steht nie allein: Jede Bühne sagt in Worten, was sie bedeutet, richtige Antworten tragen einen Haken.
 
 ## Schrift
-Fredoka 600 (Nachfolgerin von Fredoka One) für Titel, Knöpfe und Punkte. Quicksand 500, 600 und 700 für Fragen und alles andere. Skala in px: 15, 17, 19, 22, 26, 28, 32, 34, 56. Beide OFL, Dateien und Lizenztext in `fonts/`.
+Fredoka 600 (Nachfolgerin von Fredoka One) für Titel, Knöpfe und Punkte. Quicksand 500, 600 und 700 für Fragen und alles andere. Der Fragetext steht in 600 (Guide: Medium), weil man ihn aus Armlänge liest. Skala in px: 15, 17, 19, 22, 26, 28, 32, 34, 56. Beide OFL, Dateien und Lizenztext in `fonts/`.
 
 ## Abstände und Formen
 Raster 4 px, Seitenrand 20. Karten 16 px Radius mit 2 px Linie, Hauptknopf als Pille. Tippflächen mindestens 48 px.
@@ -34,7 +34,7 @@ Raster 4 px, Seitenrand 20. Karten 16 px Radius mit 2 px Linie, Hauptknopf als P
 - **Auflösung:** erst das eigene Ergebnis mit Platz und Abstand, dann die Lösung, dann die Antworten mit der eigenen Zeile („Du“) oben. „Nächste Frage“ ist 3 Sekunden gesperrt, weil ein Tipp alle Handys weiterschaltet.
 
 ## Bewegung
-Druck 0,1 s, klein 0,2 s, Öffnen 0,35 s, Konfetti einmal 1,2 s. Nichts läuft endlos. Bei reduzierter Bewegung bleiben Blende und Farbe, Konfetti entfällt.
+Druck 0,1 s, klein 0,2 s, Öffnen 0,35 s, Konfetti einmal 1,2 s. Nichts läuft endlos. Die Joker-Rückfrage wächst aus der angetippten Karte. Nach jedem Wechsel nimmt die Seite 0,4 s keine Tipps an, damit ein Doppeltipp nichts auslöst. Bei reduzierter Bewegung bleiben Blende und Farbe, Konfetti entfällt.
 
 ## Vermeiden
 - Logo nie direkt auf dunklen oder roten Grund, immer auf Creme.

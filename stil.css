@@ -23,7 +23,7 @@ body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(-
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--eis);color:var(--nacht)}
 :focus{outline:none}:focus-visible{outline:3px solid var(--ring);outline-offset:3px}[tabindex="-1"]:focus-visible{outline:none}
-[hidden]{display:none!important}.vorrat{position:absolute;width:0;height:0}
+[hidden]{display:none!important}.ruhe main{pointer-events:none}.vorrat{position:absolute;width:0;height:0}
 h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:100%;height:auto}
 h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance}h1{font-size:34px;line-height:1.1}h2{font-size:22px;line-height:1.2}
 .zahl{font-variant-numeric:tabular-nums}.mitte{text-align:center;text-wrap:balance}
@@ -40,22 +40,24 @@ header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:v
 #start,#treff{animation:kommt var(--auf) var(--raus)}
 @keyframes kommt{from{opacity:0;transform:translateY(8px)}}
 @keyframes steigt{from{transform:translateY(28px)}}
+@keyframes waechst{from{opacity:0;transform:scale(.95)}}
+@keyframes blendet{from{opacity:0}}
 #netz{margin-bottom:12px;padding:12px 16px;border-radius:var(--rund);background:var(--karte);border:2px solid var(--rot);color:var(--text);font-size:17px;font-weight:600}
 
 /* Knöpfe */
 .haupt,.neben{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;transition:transform var(--druck) ease-out,box-shadow var(--druck) ease-out,opacity var(--klein)}
-.haupt{min-height:64px;margin-top:20px;padding:8px 24px;border:0;border-radius:32px;background:var(--rot);box-shadow:inset 0 0 0 3px var(--rot-licht),0 5px 0 var(--rot-tief),0 12px 20px -8px rgb(120 20 20/.45);color:#fff;font:600 22px/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.haupt{min-height:64px;margin-top:20px;padding:8px 24px;border:0;border-radius:32px;background:var(--rot);box-shadow:inset 0 0 0 3px var(--rot-licht),0 5px 0 var(--rot-tief),0 12px 20px -8px rgb(16 42 67/.3);color:#fff;font:600 22px/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase}
 .haupt[disabled]{opacity:.55;cursor:default}
 .haupt svg{flex:none;width:48px;height:36px;margin-left:-8px}
-.haupt:active:not([disabled]){transform:translateY(5px);box-shadow:inset 0 0 0 3px var(--rot-licht),0 0 0 var(--rot-tief),0 4px 8px -4px rgb(120 20 20/.45)}
+.haupt:active:not([disabled]){transform:translateY(5px);box-shadow:inset 0 0 0 3px var(--rot-licht),0 0 0 var(--rot-tief),0 4px 8px -4px rgb(16 42 67/.3)}
 .neben{min-height:52px;margin-top:20px;padding:8px 20px;border:2px solid var(--zweit);border-radius:26px;background:var(--karte);color:var(--zweit);font-size:17px;font-weight:700}
 .neben:active:not([disabled]),#ton:active,summary:active{transform:scale(.96)}
 .neben[disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}
-@media (hover:hover) and (pointer:fine){.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}}
+@media (hover:hover) and (pointer:fine){.modi label:hover span,.optionen button:hover,#jokerwahl button:hover:not([disabled]){border-color:var(--wahl-rand)}.paar button:hover{background:rgb(16 42 67/.08)}.paar #jokerja:hover{background:#ffb63d}.haupt:hover{background:#c22728}.neben:hover:not([disabled]){background:var(--wahl)}}
 #ton{flex:none;width:48px;height:48px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none;transition:transform var(--druck) ease-out}#ton svg{display:block;width:26px;height:26px;margin:auto}
 #ton .an,#ton .aus{transition:none}#ton[aria-pressed=true]{--ton-aus:0;--ton-an:1}#ton[aria-pressed=false]{--ton-aus:1;--ton-an:0}.an{opacity:var(--ton-an)}.aus{opacity:var(--ton-aus)}
 header :focus-visible,.buehne :focus-visible{outline-color:currentColor}
-.schild{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px 0 10px;border:2px solid #d98b12;border-radius:12px;background:var(--gold-hell);color:#5f3a00;font:600 17px/1 var(--display);white-space:nowrap}.schild svg{width:20px;height:20px;color:#d98b12}
+.schild{flex:none;display:flex;align-items:center;gap:4px;min-height:36px;padding:0 12px 0 8px;border:2px solid #d98b12;border-radius:12px;background:var(--gold-hell);color:#5f3a00;font:600 17px/1 var(--display);white-space:nowrap}.schild svg{width:20px;height:20px;color:#d98b12}
 
 /* Start */
 #start{gap:0}.logo{flex:1 1 200px;min-height:200px;max-height:440px;display:flex;align-items:center;justify-content:center}
@@ -80,46 +82,47 @@ header :focus-visible,.buehne :focus-visible{outline-color:currentColor}
 /* Figur schaut über den Hügel */
 .figur{display:flex;flex-direction:column;align-items:center;text-align:center}
 .figur img{width:min(300px,68vw);margin:auto auto -72px}
-#anmelden .buehne{flex:1 1 120px;min-height:120px;display:flex;align-items:center;justify-content:center;position:relative}#anmelden .rund{position:absolute;height:min(100%,320px);width:auto;border-color:var(--creme);outline:4px solid var(--rot);outline-offset:-10px}#anmelden .blatt{flex:0 0 auto}
+#anmelden .buehne{flex:1 1 120px;min-height:120px;display:flex;align-items:center;justify-content:center;position:relative}#anmelden .rund{position:absolute;height:min(100%,320px,100vw - 2*var(--rand-seite));width:auto;border-color:var(--creme);outline:4px solid var(--rot);outline-offset:-10px}#anmelden .blatt{flex:0 0 auto}
 .rund img{width:87%;height:auto}.rund{display:grid;place-items:center;aspect-ratio:1;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}
 #anmelden h1+p{margin-top:4px;color:var(--leise)}
 
 /* Treffpunkt und Lichterkette */
 #treff h1+p{margin-top:4px;color:var(--leise);font-weight:600}
-.kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));row-gap:16px;margin-top:16px}
+.kette{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));row-gap:16px;margin-top:16px}
 .kette li{display:flex;flex-direction:column;align-items:center;padding-top:14px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%231d5c45' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 20px no-repeat}
 .birne{flex:none;width:24px;height:36px}.kette .birne{width:36px;height:54px;margin-bottom:4px}
 .f0{color:#e23b35}.f1{color:#f5a623}.f2{color:#3fa3d8}.f3{color:#36a058}
-.kette b{max-width:100%;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.kette small{font-size:15px;font-weight:600;line-height:1.3;color:var(--leise)}
+.kette b{max-width:100%;font-size:17px;font-weight:700;hyphens:auto;line-height:1.25;overflow-wrap:anywhere}.kette .lang{font-size:15px;letter-spacing:-.01em}.kette small{font-size:15px;font-weight:600;line-height:1.3;color:var(--leise)}
 .kette .weg .birne{color:#8a97a3}.kette .weg b{color:var(--leise)}
-.kette .neu .birne{animation:leuchtet var(--auf) var(--raus)}.kette .neu:nth-child(2) .birne{animation-delay:.04s}.kette .neu:nth-child(3) .birne{animation-delay:.08s}.kette .neu:nth-child(n+4) .birne{animation-delay:.12s}
+.kette .neu .birne{animation:leuchtet .23s var(--raus)}.kette .neu:nth-child(2) .birne{animation-delay:.04s}.kette .neu:nth-child(3) .birne{animation-delay:.08s}.kette .neu:nth-child(n+4) .birne{animation-delay:.12s}
 @keyframes leuchtet{from{color:#8a97a3;transform:translateY(-10px)}60%{transform:translateY(2px)}}
 .einladen{margin-top:24px;padding:20px;border:2px solid var(--rand);border-radius:24px;background:var(--karte);text-align:center}
 .einladen p{margin-top:16px;font-size:17px;font-weight:600;text-wrap:balance}.einladen .neben{margin-top:16px}
 #qr{width:min(208px,56vw);margin:0 auto;padding:12px;border-radius:var(--rund);background:#fff}#qr svg{display:block;width:100%;height:auto}#qr path{fill:var(--nacht)}
 details{margin-top:12px}summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;cursor:pointer;list-style:none;transition:transform var(--druck) ease-out}summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:solid currentColor;border-width:0 3px 3px 0;border-radius:2px;rotate:45deg;transition:rotate var(--klein) var(--raus)}[open]>summary::after{rotate:225deg;margin-top:4px}
+[open]>ul{animation:kommt var(--klein) var(--raus)}
 .regeln li{padding:4px 0 4px 28px;font-size:17px;background:url(bild/stern.webp) 0 8px/16px auto no-repeat}
-.fuss{position:sticky;bottom:0;margin-top:auto;padding:24px 0 calc(9px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--papier) 24px)}.fuss .haupt{margin-top:0}.hinweis{margin-top:12px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;color:var(--leise)}
+.fuss{position:sticky;bottom:0;margin-top:auto;padding:24px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--papier) 24px)}.fuss .haupt{margin-top:0}.hinweis{margin-top:12px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;color:var(--leise)}
 
 /* Frage */
 #zeit{position:relative}#zeit svg{display:block;width:100%;height:auto}
 #zeit path{fill:none;stroke-linecap:round}#zeit .rand{stroke:#41607e;stroke-width:22}#zeit .spur{stroke:#23425f;stroke-width:17}#zeit .stange{stroke:url(#zucker);stroke-width:17;stroke-dasharray:100 200;stroke-dashoffset:var(--weg,0);transition:stroke-dashoffset .25s linear}
 #zeit p{position:absolute;left:36%;right:0;bottom:0;display:flex;align-items:baseline;justify-content:space-between}#rest{font:600 26px/1 var(--display);color:var(--eis)}#nr{font-size:17px;font-weight:600;line-height:1;white-space:nowrap}
 #zeit.knapp #rest{color:var(--gold)}
-#fragetext{margin-top:24px;font:600 26px/1.28 Quicksand,sans-serif;text-wrap:pretty}
-#tipp{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);font-weight:700;line-height:1.35;animation:kommt var(--auf) var(--raus)}
+#fragetext{margin-top:24px;font:600 26px/1.28 Quicksand,sans-serif;text-wrap:pretty;overflow-wrap:break-word}
+#tipp{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding:12px 16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);font-weight:700;line-height:1.35;text-wrap:balance;animation:kommt var(--auf) var(--raus)}
 #tipp::before{content:"";flex:none;width:24px;height:41px;background:url(bild/fragezeichen.webp) 50%/contain no-repeat}
-#nr{position:relative}.doppelt{position:absolute;top:calc(100% + 16px);right:0;padding:6px 12px;border-radius:10px;background:var(--gold);color:var(--nacht);font:600 17px/1.2 var(--display)}#zeit.mal+#fragetext{margin-top:56px}
+#nr{position:relative}.doppelt{position:absolute;top:calc(100% + 16px);right:0;padding:4px 12px;border-radius:10px;background:var(--gold);color:var(--nacht);font:600 17px/1.2 var(--display)}#zeit.mal+#fragetext{margin-top:56px}
 /* Halbe-halbe sieht aus wie die Quiz-Optionen, die Joker wie die Kategorie-Karten im Guide */
 .optionen{display:grid;gap:8px;margin-bottom:16px}
 .optionen button,#jokerwahl button,.paar button{min-height:52px;border:2px solid var(--rand-fest);border-radius:var(--rund);background:var(--karte);color:var(--text);font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;transition:transform var(--druck) ease-out,opacity var(--klein),border-color var(--klein),background-color var(--klein)}
 .optionen button{padding:12px 20px;font-size:19px;text-align:left}:is(.optionen,#jokerwahl) [aria-pressed=true]{border-color:var(--wahl-rand);background:var(--wahl)}
 .optionen button:active,#jokerwahl button:active:not([disabled]),.paar button:active{transform:scale(.96)}
 #joker{margin-top:32px}#jokertitel{margin-bottom:8px;font-size:17px;font-weight:600;color:var(--leise)}
-#jokerwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#jokerwahl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:8px 4px;overflow-wrap:normal}
-#jokerwahl svg{width:36px;height:36px;padding:7px;border-radius:50%;background:var(--gold);color:var(--nacht)}#jokerwahl [disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}#jokerwahl [disabled] svg{background:var(--rand);color:var(--leise)}
-#jokerfrage{margin-top:8px;padding:16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);animation:kommt var(--auf) var(--raus)}#jokertext{margin-bottom:12px;font-size:17px;font-weight:600;line-height:1.35}
+#jokerwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#jokerwahl button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;padding:12px 4px 8px;overflow-wrap:normal}
+#jokerwahl svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--gold);color:var(--nacht)}#jokerwahl [disabled]{border-style:dashed;border-color:var(--rand-fest);background:none;color:var(--leise);cursor:default}#jokerwahl [disabled] svg{background:var(--rand);color:var(--leise)}
+#jokerfrage{margin-top:8px;padding:16px;border:2px solid var(--gold);border-radius:var(--rund);background:var(--tipp);color:var(--tipp-text);transform-origin:var(--von,50%) 0;animation:waechst var(--auf) var(--raus)}#jokerwahl{animation:blendet var(--klein) var(--raus)}#jokertext{text-wrap:balance;margin-bottom:12px;font-size:17px;font-weight:600;line-height:1.35}
 .paar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.paar button{padding:8px;border-color:currentColor;background:none;color:inherit}.paar #jokerja{border-color:var(--gold-tief);background:var(--gold);color:var(--nacht)}
 #abgegeben #warten{margin-top:16px}#abgegeben{text-align:center;animation:kommt var(--auf) var(--raus)}#abgegeben p{color:var(--leise);font-weight:600}
 #meine{display:block;margin:8px 0 16px;padding:16px 20px;border:2px solid var(--wahl-rand);border-radius:var(--rund);background:var(--wahl);font:600 26px/1.2 var(--display);overflow-wrap:anywhere}
@@ -127,11 +130,11 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 /* Lösung */
 #doch{margin:0 0 24px}
 #ergebnis{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 32px/1.1 var(--display)}#platz{margin-top:4px;font-size:17px;font-weight:700}#platz:empty{display:none}
-#ergebnispunkte{font-size:34px;line-height:1}
+#ergebnispunkte{flex:none;font-size:34px;line-height:1}
 #lfrage{margin-top:16px;font-size:17px;font-weight:600;line-height:1.35}#ltext{margin-top:8px;font-size:28px;overflow-wrap:break-word;hyphens:auto}#linfo{margin-top:12px;font-weight:600;line-height:1.4;text-wrap:pretty}
 .liste{display:grid;gap:8px;margin-top:12px}
 .liste li{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;border:2px solid var(--rand);border-radius:var(--rund);background:var(--karte)}
-.liste .wer{flex:1;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.liste .was{display:block;color:var(--leise);font-size:17px;font-weight:600;line-height:1.3}
+.liste .wer{flex:1;hyphens:auto;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.liste .was{display:block;color:var(--leise);font-size:17px;font-weight:600;line-height:1.3}
 .liste .plus{flex:none;margin-left:auto;font:600 19px/1.2 var(--display);white-space:nowrap;text-align:right}.liste small{display:block;margin-top:2px;font:600 15px/1.2 Quicksand,sans-serif}
 .liste .ich .wer::before{content:"Du";display:inline-block;margin-right:8px;padding:2px 8px;border-radius:8px;background:var(--wahl-rand);color:var(--karte);font:600 15px/1.2 var(--display)}
 .liste .haken,.liste .stern{flex:none;width:24px;height:24px}
@@ -143,15 +146,15 @@ summary::after{content:"";width:10px;height:10px;margin:-4px 8px 0 0;border:soli
 /* Finale */
 #finale .kette{align-self:stretch;margin:0 calc(-1*var(--rand-seite)) 16px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}#finale .kette .birne{width:28px;height:42px}
 #sieger{font-size:clamp(34px,14vw,56px);line-height:1.02;color:var(--gold-hell);overflow-wrap:anywhere}#sieger.lang{font-size:min(34px,9.4vw);line-height:1.1}#siegtext{margin-top:8px;font:600 22px/1.2 var(--display)}
-#finale .f0{color:#ffa39b}#finale .figur{position:relative;--birnenrand:#fff}#finale .figur img{width:min(240px,56vw);margin-top:16px}#finale .blatt h2{text-align:center}
+#siegkette .f0{color:#ffa39b}#finale .figur{position:relative;--birnenrand:#fff}#finale .figur img{width:min(240px,56vw);margin-top:16px}#finale .blatt h2{text-align:center}
 .konfetti{position:absolute;top:120px;left:50%;pointer-events:none}.konfetti i{position:absolute;width:10px;height:14px;margin:-7px -5px;border-radius:3px;background:currentColor}.konfetti .f0{color:#fff}.konfetti .f4{color:var(--eis);border-radius:50%;height:10px}.konfetti .f3{color:#7fd49b}
 
 /* Dunkel: Logo in der runden Variante auf Creme */
 @media (prefers-color-scheme:dark){:root{--kappe:#4f9a78}.blatt::before{box-shadow:0 -2px 0 var(--rand)}.logo span{display:grid;place-items:center;border:5px solid var(--rot);border-radius:50%;background:var(--creme)}.logo img{width:87%;height:87%}.kette li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 2Q50 34 100 2' fill='none' stroke='%234f9a78' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}#qr path{fill:#102a43}}
 /* Schmale Handys */
-@media (max-width:359px){.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}#jokerwahl button{font-size:15px}#ergebnis{font-size:26px}header .schild{font-size:15px;padding:0 10px 0 8px}}
+@media (max-width:359px){#fragetext{hyphens:auto;hyphenate-limit-chars:16 6 6}.haupt{padding:8px 16px;font-size:19px;letter-spacing:0;gap:8px}.haupt svg{width:36px;height:27px;margin-left:0}.neben{padding:8px 12px}#rest{font-size:22px}#nr{font-size:15px;letter-spacing:-.02em}.modi span{padding:12px}.modi svg{top:auto;bottom:12px}.liste li{gap:8px;padding:8px}#jokerwahl button{font-size:15px}#ergebnis{font-size:26px}header .schild{font-size:15px;padding:0 8px}}
 /* Wenig Höhe, meist offene Tastatur */
 @media (max-height:600px){#fragetext{margin-top:12px;font-size:22px}.feld,.haupt{min-height:52px;height:52px}header{margin-bottom:4px}.blatt{margin-top:16px;padding-top:24px}.figur img{width:150px;margin-bottom:-40px}.logo{min-height:160px}}
 @media (min-width:700px){.blatt::before{border-radius:50% 50% 0 0/64px 64px 0 0}.blatt{padding-top:52px}}
-@media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}@keyframes steigt{from{opacity:0}}@keyframes leuchtet{from{color:#8a97a3}}
-  .haupt:active:not([disabled]),.neben:active:not([disabled]),.optionen button:active,.paar button:active,#jokerwahl button:active:not([disabled]),#ton:active,summary:active,.modi label:active span{transform:none;opacity:.75}.modi svg{scale:1}summary::after{transition:none}#zeit .stange{transition:none}}
+@media (prefers-reduced-motion:reduce){@keyframes kommt{from{opacity:0}}@keyframes steigt{from{opacity:0}}@keyframes leuchtet{from{color:#8a97a3}}@keyframes waechst{from{opacity:0}}
+  .haupt:active:not([disabled]),.neben:active:not([disabled]),.optionen button:active,.paar button:active,#jokerwahl button:active:not([disabled]),#ton:active,summary:active,.modi label:active span{transform:none;opacity:.75;transition-duration:var(--druck)}.modi svg{scale:1}summary::after{transition:none}#zeit .stange{transition:none}}
